@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Slide 4 — App Demo | SuperSonics × IBM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-60:#0043CE;--blue-50:#0f62fe;--blue-40:#4589ff;--blue-10:#edf5ff;
+  --green-60:#0e6027;--green-50:#198038;--green-10:#defbe6;
+  --yellow-40:#b28600;--yellow-10:#fef08a;
+  --gray-100:#161616;--gray-70:#525252;--gray-50:#8d8d8d;
+  --gray-30:#c6c6c6;--gray-20:#e0e0e0;--gray-10:#f4f4f4;
+  --white:#ffffff;--phone-bg:#1a1a2e;
+}
+html,body{font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;background:var(--white);color:var(--gray-100)}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 28px;background:var(--white);
+  border-bottom:2px solid var(--blue-60);box-shadow:0 1px 4px rgba(0,0,0,.08);
+}
+nav .logo{font-size:13px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--gray-100)}
+nav .logo span{color:var(--blue-60)}
+nav .timer{font-size:12px;color:var(--blue-60);font-weight:600;letter-spacing:1px;font-family:'IBM Plex Mono',monospace}
+nav .slides{display:flex;gap:6px}
+nav .slides a{
+  display:inline-block;width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:2px;font-size:11px;font-weight:700;
+  background:var(--gray-10);color:var(--gray-70);text-decoration:none;
+  transition:all .2s;border:1px solid var(--gray-20);
+}
+nav .slides a.active{background:var(--blue-60);color:var(--white);border-color:var(--blue-60)}
+nav .slides a:hover{background:var(--blue-50);color:var(--white);border-color:var(--blue-50)}
+nav .arrows a{
+  display:inline-block;padding:6px 14px;border-radius:2px;font-size:12px;
+  font-weight:700;text-decoration:none;transition:all .2s;
+}
+nav .arrows .prev{background:var(--gray-10);color:var(--gray-70);border:1px solid var(--gray-20)}
+nav .arrows .next{background:var(--blue-60);color:var(--white);margin-left:8px}
+nav .arrows a:hover{opacity:.85}
+
+main{padding-top:58px;min-height:100vh;display:flex;flex-direction:column}
+
+.sec-header{padding:22px 48px 16px;border-bottom:1px solid var(--gray-20);background:var(--white)}
+.sec-header .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue-60);margin-bottom:6px;font-family:'IBM Plex Mono',monospace}
+.sec-header h2{font-size:clamp(18px,2.6vw,32px);font-weight:300;line-height:1.2;color:var(--gray-100)}
+.sec-header h2 strong{font-weight:700;color:var(--green-50)}
+.sec-header .sub{font-size:13px;color:var(--gray-70);margin-top:6px;line-height:1.5;max-width:680px}
+
+.demo-layout{
+  display:grid;grid-template-columns:210px 1fr;
+  gap:0;flex:1;border-bottom:1px solid var(--gray-20);
+}
+@media(max-width:800px){.demo-layout{grid-template-columns:1fr}}
+
+.beat-tabs{
+  border-right:1px solid var(--gray-20);
+  display:flex;flex-direction:column;
+  background:var(--gray-10);
+}
+.beat-tab{
+  padding:16px 18px;cursor:pointer;
+  border-bottom:1px solid var(--gray-20);
+  transition:all .2s;
+}
+.beat-tab:hover{background:var(--blue-10)}
+.beat-tab.active{background:var(--blue-10);border-left:2px solid var(--blue-60)}
+.beat-tab .bt-num{
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1.5px;color:var(--gray-50);margin-bottom:4px;
+  font-family:'IBM Plex Mono',monospace;
+}
+.beat-tab.active .bt-num{color:var(--blue-60)}
+.beat-tab h4{font-size:13px;font-weight:600;color:var(--gray-70);line-height:1.3}
+.beat-tab.active h4{color:var(--gray-100)}
+.beat-tab .bt-time{font-size:11px;color:var(--gray-50);margin-top:3px;font-family:'IBM Plex Mono',monospace}
+
+.demo-panels{padding:22px 28px;overflow:auto;background:var(--white)}
+.demo-panel{display:none}
+.demo-panel.active{display:flex;flex-direction:column;gap:18px}
+
+/* Phone mockup stays dark — it represents a phone screen */
+.phone-row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.phone{
+  flex-shrink:0;width:165px;
+  background:var(--phone-bg);border-radius:22px;
+  border:5px solid #2a2a3e;
+  overflow:hidden;
+}
+.phone-notch{height:18px;background:#0d0d1a;display:flex;align-items:center;justify-content:center}
+.phone-notch::after{content:'';width:52px;height:8px;background:#1a1a2e;border-radius:4px}
+.phone-screen{padding:8px 7px}
+.phone-topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:6px;
+}
+.phone-topbar .team{font-size:9px;font-weight:800;color:#4589ff}
+.phone-topbar .score{font-size:9px;color:#f1c21b;font-weight:700}
+.phone-tabs{display:flex;justify-content:space-around;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:8px}
+.phone-tab{font-size:8px;padding:4px 3px;color:rgba(255,255,255,.35);font-weight:600;cursor:pointer}
+.phone-tab.on{color:#f1c21b;border-bottom:2px solid #f1c21b}
+.ph-card{background:rgba(255,255,255,.07);border-radius:3px;padding:6px;margin-bottom:5px}
+.ph-card .ph-label{font-size:7.5px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px}
+.ph-card .ph-val{font-size:10px;font-weight:700;color:#fff;margin-top:2px}
+.ph-card .ph-sub{font-size:7.5px;color:rgba(255,255,255,.4);margin-top:2px;line-height:1.4}
+.ph-card.green{background:rgba(36,161,72,.2);border:1px solid rgba(36,161,72,.4)}
+.ph-card.gold{background:rgba(241,194,27,.1);border:1px solid rgba(241,194,27,.3)}
+.ph-card.blue{background:rgba(0,67,206,.25);border:1px solid rgba(0,67,206,.5)}
+.ph-chat-q{background:rgba(0,67,206,.35);border-radius:8px 8px 2px 8px;padding:5px 7px;margin-bottom:5px;font-size:7.5px;color:rgba(255,255,255,.9);line-height:1.4}
+.ph-chat-a{background:rgba(255,255,255,.08);border-radius:8px 8px 8px 2px;padding:5px 7px;font-size:7px;color:rgba(255,255,255,.75);line-height:1.5}
+
+.beat-info{flex:1;min-width:240px}
+.beat-info .bi-title{font-size:16px;font-weight:600;color:var(--gray-100);margin-bottom:8px;line-height:1.3}
+.beat-info .bi-timing{
+  display:inline-block;font-size:11px;font-weight:600;
+  color:var(--blue-60);background:var(--blue-10);
+  border:1px solid rgba(0,67,206,.3);border-radius:2px;
+  padding:3px 10px;margin-bottom:10px;
+  font-family:'IBM Plex Mono',monospace;
+}
+
+.beat-bullets{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+.beat-bullets li{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--gray-70);line-height:1.5}
+.beat-bullets li::before{content:'—';color:var(--blue-60);font-weight:700;flex-shrink:0}
+.beat-bullets li strong{color:var(--gray-100)}
+
+.tech-list{display:flex;flex-direction:column;gap:6px;margin-top:4px}
+.tech-item{
+  display:flex;align-items:flex-start;gap:9px;
+  padding:8px 12px;background:var(--gray-10);
+  border-radius:2px;border-left:2px solid var(--blue-60);
+}
+.tech-item .ti-label{font-size:11px;font-weight:700;color:var(--blue-60);flex-shrink:0;width:105px;font-family:'IBM Plex Mono',monospace}
+.tech-item .ti-desc{font-size:12px;color:var(--gray-70);line-height:1.45}
+
+/* TOOLTIP */
+.tip{cursor:pointer;font-weight:700;color:var(--blue-50);border-bottom:1px dashed var(--blue-50);position:relative;white-space:nowrap}
+.tip-box{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%);width:240px;
+  background:var(--white);border:1px solid var(--blue-60);
+  border-radius:2px;padding:12px 14px;z-index:200;text-align:left;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.tip-box ul{margin:0;padding-left:16px;color:var(--gray-70);font-size:12px;line-height:1.7;font-weight:400}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue-60)}
+.tip:hover .tip-box,.tip:focus .tip-box{display:block}
+
+.bottom-bar{padding:14px 48px;background:var(--green-10);border-top:1px solid rgba(25,128,56,.25)}
+.bottom-bar p{font-size:13px;color:var(--gray-70);line-height:1.6;max-width:900px}
+.bottom-bar p strong{color:var(--green-60)}
+
+footer{padding:12px 28px;background:var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+footer span{font-size:11px;color:var(--gray-30)}
+footer .slide-id{font-size:11px;font-weight:700;color:var(--white);font-family:'IBM Plex Mono',monospace}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">IBM <span>Consulting</span> × Seattle SuperSonics</div>
+  <div class="slides">
+    <a href="slide1.html">1</a>
+    <a href="slide2.html">2</a>
+    <a href="slide3.html">3</a>
+    <a href="slide4.html" class="active">4</a>
+    <a href="slide5.html">5</a>
+    <a href="slide6.html">6</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="timer">3:45 – 5:30</div>
+    <div class="arrows">
+      <a href="slide3.html" class="prev">&#8592; Back</a>
+      <a href="slide5.html" class="next">Next &#8594;</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <div class="sec-header">
+    <div class="eyebrow">Part 4 — The App Demo</div>
+    <h2>The <strong>Seattle SuperSonics Mobile App</strong> — powered by IBM underneath.</h2>
+    <p class="sub">watsonx.data semantic fabric on AWS. One unified data layer. Click each beat to explore.</p>
+  </div>
+
+  <div class="demo-layout">
+
+    <div class="beat-tabs">
+      <div class="beat-tab active" onclick="showBeat(0)">
+        <div class="bt-num">Beat 1</div>
+        <h4>Ticketmaster Integration</h4>
+        <div class="bt-time">30 sec</div>
+      </div>
+      <div class="beat-tab" onclick="showBeat(1)">
+        <div class="bt-num">Beat 2</div>
+        <h4>Live Pivot Points</h4>
+        <div class="bt-time">40 sec</div>
+      </div>
+      <div class="beat-tab" onclick="showBeat(2)">
+        <div class="bt-num">Beat 3</div>
+        <h4>Sideline Chat AI</h4>
+        <div class="bt-time">40 sec</div>
+      </div>
+      <div class="beat-tab" onclick="showBeat(3)">
+        <div class="bt-num">Beat 4</div>
+        <h4>In-App Merchandise</h4>
+        <div class="bt-time">20 sec</div>
+      </div>
+    </div>
+
+    <div class="demo-panels">
+
+      <div class="demo-panel active" id="beat-0">
+        <div class="phone-row">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar"><span class="team">SONICS</span><span class="score">107–103</span></div>
+              <div class="phone-tabs">
+                <span class="phone-tab on">Tickets</span><span class="phone-tab">Live</span><span class="phone-tab">Chat</span><span class="phone-tab">Shop</span>
+              </div>
+              <div class="ph-card green"><div class="ph-label">Tonight</div><div class="ph-val">Sec 102 · Row F · Seat 14</div><div class="ph-sub">Lower Bowl — Premium</div></div>
+              <div class="ph-card"><div class="ph-label">Fan Profile</div><div class="ph-val">Kraken ID #441822</div><div class="ph-sub">12 games · $2,340 lifetime spend</div></div>
+              <div class="ph-card gold"><div class="ph-label">Loyalty</div><div class="ph-val">SuperSonics Gold</div><div class="ph-sub">Seat upgrade eligible</div></div>
+            </div>
+          </div>
+          <div class="beat-info">
+            <div class="bi-timing">Beat 1 · 30 sec</div>
+            <div class="bi-title">Ticketmaster Integration — Fan Profile Live From Day One</div>
+            <ul class="beat-bullets">
+              <li>Fan authenticates once — ticket, seat &amp; <span class="tip">purchase history<div class="tip-box"><ul><li>Every game attended since account creation</li><li>Every section, row, and seat on record</li><li>Entire seasonal spend history</li><li>Cross-referenced with Fanatics browsing data</li></ul></div></span> load instantly</li>
+              <li><strong>No separate app login.</strong> No email confirmation.</li>
+              <li>Seat coordinates stored as a <strong>geo-data point</strong> — triggers location-aware offers</li>
+            </ul>
+            <div class="tech-list">
+              <div class="tech-item"><span class="ti-label">watsonx.data</span><span class="ti-desc">Ingests Ticketmaster SDK logs → universal fan identity in real-time</span></div>
+              <div class="tech-item"><span class="ti-label">Universal Fan ID</span><span class="ti-desc">Email + phone + tokenized payment → Customer 360 profile</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-panel" id="beat-1">
+        <div class="phone-row">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar"><span class="team">SONICS</span><span class="score">Q3 · 7:42</span></div>
+              <div class="phone-tabs">
+                <span class="phone-tab">Tickets</span><span class="phone-tab on">Live</span><span class="phone-tab">Chat</span><span class="phone-tab">Shop</span>
+              </div>
+              <div class="ph-card blue"><div class="ph-label">Pivot Points</div><div class="ph-val" style="color:#f1c21b">Win Prob: 73%</div><div class="ph-sub" style="color:rgba(255,255,255,.65);font-size:7.5px">Back-to-back turnovers collapsed the lead to 4 via full-court press.</div></div>
+              <div class="ph-card gold"><div class="ph-label">Momentum Offer — Sec 102</div><div class="ph-val" style="font-size:9px">#22 Payton Jr. Jersey — 20% off</div><div class="ph-sub">Kiosk C3 · 30 ft away · Valid now</div></div>
+            </div>
+          </div>
+          <div class="beat-info">
+            <div class="bi-timing">Beat 2 · 40 sec</div>
+            <div class="bi-title">Sonics Pivot Points — Wimbledon's Key Moments, for Basketball</div>
+            <ul class="beat-bullets">
+              <li>Adapted from <span class="tip">Wimbledon's Key Moments tool<div class="tip-box"><ul><li>IBM-built for Wimbledon 2026 Championships</li><li>Natural-language explanation of every turning point</li><li>Delivered to every fan simultaneously in real-time</li><li>+16% fan engagement uplift recorded (2024)</li></ul></div></span></li>
+              <li>Turnover run → <strong>natural-language tactical explanation</strong> pushed to every fan</li>
+              <li>Same momentum event triggers a <strong>micro-targeted merchandise push</strong> to nearest kiosk</li>
+            </ul>
+            <div class="tech-list">
+              <div class="tech-item"><span class="ti-label">watsonx.data</span><span class="ti-desc">Win-probability fires the moment a momentum threshold is crossed</span></div>
+              <div class="tech-item"><span class="ti-label">Seat-Aware Commerce</span><span class="ti-desc">Offer fires to the kiosk nearest the fan's verified seat</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-panel" id="beat-2">
+        <div class="phone-row">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar"><span class="team">SONICS</span><span class="score">Sideline Chat</span></div>
+              <div class="phone-tabs">
+                <span class="phone-tab">Tickets</span><span class="phone-tab">Live</span><span class="phone-tab on">Chat</span><span class="phone-tab">Shop</span>
+              </div>
+              <div class="ph-chat-q">What did I miss &amp; how does our rookie's defense compare to Gary Payton's 1996 stats?</div>
+              <div class="ph-chat-a">7-0 Sonics run. Walker forced 2 steals — lateral close-out speed 0.42s faster than Payton's 1996 avg. Archive via IBM Bob. Tap for video.</div>
+            </div>
+          </div>
+          <div class="beat-info">
+            <div class="bi-timing">Beat 3 · 40 sec</div>
+            <div class="bi-title">Sideline Chat — Wimbledon's Match Chat, for Basketball</div>
+            <ul class="beat-bullets">
+              <li>Modeled after <span class="tip">Wimbledon's 2026 Match Chat<div class="tip-box"><ul><li>IBM-built conversational AI for Wimbledon fans</li><li>Plain-text queries answered in natural language</li><li>Handles concurrent queries from thousands of fans</li><li>Same architecture, adapted for NBA basketball</li></ul></div></span></li>
+              <li>Fan asks in plain text — gets <strong>full context, stats &amp; a highlight clip</strong></li>
+              <li>Only possible because <strong>IBM Bob indexed 40 years</strong> of Seattle basketball archives</li>
+            </ul>
+            <div class="tech-list">
+              <div class="tech-item"><span class="ti-label">watsonx Orchestrate</span><span class="ti-desc">Conversational AI companion — handles free-text queries at scale</span></div>
+              <div class="tech-item"><span class="ti-label">Granite SLMs</span><span class="ti-desc">Low inference cost — scales to 20,000 concurrent arena users</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-panel" id="beat-3">
+        <div class="phone-row">
+          <div class="phone">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="phone-topbar"><span class="team">SONICS SHOP</span><span class="score">Sec 102</span></div>
+              <div class="phone-tabs">
+                <span class="phone-tab">Tickets</span><span class="phone-tab">Live</span><span class="phone-tab">Chat</span><span class="phone-tab on">Shop</span>
+              </div>
+              <div class="ph-card gold"><div class="ph-label">For You</div><div class="ph-val">#22 Payton Jr. — Authentic</div><div class="ph-sub">$124 · Kiosk C3 · 30 ft · In stock</div></div>
+              <div class="ph-card"><div class="ph-label">Game-Day Exclusive</div><div class="ph-val">2025 City Jersey</div><div class="ph-sub">$89 · Buy in app · No line</div></div>
+              <div class="ph-card green"><div class="ph-label">Order Status</div><div class="ph-val">Ready at Kiosk C3</div><div class="ph-sub">Tap to confirm · Skip the line</div></div>
+            </div>
+          </div>
+          <div class="beat-info">
+            <div class="bi-timing">Beat 4 · 20 sec</div>
+            <div class="bi-title">In-App Merchandise — Personalized Commerce Tied to Your Seat</div>
+            <ul class="beat-bullets">
+              <li>Backend cross-maps <span class="tip">ticketing + Fanatics + in-arena POS<div class="tip-box"><ul><li>Ticket purchase history from Ticketmaster</li><li>Online browsing data from Fanatics</li><li>In-arena kiosk purchase history (Clover POS)</li><li>All merged into one behavioral profile per fan</li></ul></div></span></li>
+              <li>Fan sees the <strong>exact item they browsed</strong> — with kiosk pickup 20 ft away</li>
+              <li>Buy in-app. Pick up without waiting in line. <strong>Zero friction.</strong></li>
+            </ul>
+            <div class="tech-list">
+              <div class="tech-item"><span class="ti-label">Cross-Data Map</span><span class="ti-desc">Ticketing + retail + POS → one behavioral fan profile</span></div>
+              <div class="tech-item"><span class="ti-label">Inventory AI</span><span class="ti-desc">Demand forecasting routes right stock to right kiosk before game time</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <p>
+      <strong>The data connections are real. The architecture is live.</strong> IBM brought breakthroughs that debuted at Wimbledon — and put them in Seattle fans' hands <strong>on Day Zero.</strong>
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <span>IBM Consulting × One Roof Sports &amp; Entertainment · 2025</span>
+  <span class="slide-id">04 / 06 — App Demo</span>
+</footer>
+<div style="text-align:center;padding:8px;background:var(--gray-100);font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace">Made with IBM Bob</div>
+
+<script>
+function showBeat(n){
+  document.querySelectorAll('.beat-tab').forEach((t,i)=>t.classList.toggle('active',i===n));
+  document.querySelectorAll('.demo-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+}
+</script>
+</body>
+</html>

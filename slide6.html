@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Slide 6 — The Close | SuperSonics × IBM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-60:#0043CE;--blue-50:#0f62fe;--blue-40:#4589ff;--blue-10:#edf5ff;
+  --green-60:#0e6027;--green-50:#198038;--green-10:#defbe6;
+  --yellow-40:#b28600;--yellow-10:#fef08a;
+  --gray-100:#161616;--gray-70:#525252;--gray-50:#8d8d8d;
+  --gray-30:#c6c6c6;--gray-20:#e0e0e0;--gray-10:#f4f4f4;
+  --white:#ffffff;
+}
+html,body{font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;background:var(--white);color:var(--gray-100)}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 28px;background:var(--white);
+  border-bottom:2px solid var(--blue-60);box-shadow:0 1px 4px rgba(0,0,0,.08);
+}
+nav .logo{font-size:13px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--gray-100)}
+nav .logo span{color:var(--blue-60)}
+nav .timer{font-size:12px;color:var(--blue-60);font-weight:600;letter-spacing:1px;font-family:'IBM Plex Mono',monospace}
+nav .slides{display:flex;gap:6px}
+nav .slides a{
+  display:inline-block;width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:2px;font-size:11px;font-weight:700;
+  background:var(--gray-10);color:var(--gray-70);text-decoration:none;
+  transition:all .2s;border:1px solid var(--gray-20);
+}
+nav .slides a.active{background:var(--blue-60);color:var(--white);border-color:var(--blue-60)}
+nav .slides a:hover{background:var(--blue-50);color:var(--white);border-color:var(--blue-50)}
+nav .arrows a{
+  display:inline-block;padding:6px 14px;border-radius:2px;font-size:12px;
+  font-weight:700;text-decoration:none;transition:all .2s;
+}
+nav .arrows .prev{background:var(--gray-10);color:var(--gray-70);border:1px solid var(--gray-20)}
+nav .arrows .next{background:var(--green-50);color:var(--white);margin-left:8px}
+nav .arrows a:hover{opacity:.85}
+
+main{padding-top:58px;min-height:100vh;display:flex;flex-direction:column}
+
+/* HERO CLOSE */
+.hero-close{
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:48px 32px 36px;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%, rgba(0,67,206,.05) 0%, transparent 70%),
+    var(--white);
+  position:relative;overflow:hidden;
+  border-bottom:1px solid var(--gray-20);
+}
+.court-bg{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:500px;height:500px;opacity:.04;pointer-events:none;
+}
+.close-eyebrow{
+  font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--blue-60);margin-bottom:20px;
+  font-family:'IBM Plex Mono',monospace;
+}
+.close-bullets{
+  list-style:none;text-align:left;display:flex;flex-direction:column;gap:8px;
+  max-width:640px;margin-bottom:24px;
+}
+.close-bullets li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:clamp(13px,1.5vw,16px);color:var(--gray-70);line-height:1.5;
+}
+.close-bullets li::before{content:'—';color:var(--blue-60);font-weight:700;flex-shrink:0}
+.close-bullets li strong{color:var(--gray-100)}
+.close-bullets li em{font-style:normal;color:var(--blue-60)}
+
+.divider{
+  width:64px;height:2px;margin:0 auto 28px;
+  background:linear-gradient(90deg,var(--blue-60),var(--green-50));
+}
+
+.final-quote{
+  font-size:clamp(24px,4vw,44px);font-weight:700;line-height:1.15;
+  max-width:800px;color:var(--gray-100);
+}
+.final-quote span.g{color:var(--blue-60)}
+.final-quote span.b{color:var(--green-50)}
+.final-quote span.w{color:var(--gray-100)}
+
+/* SPORTS PARTNERS */
+.partners-section{
+  padding:24px 48px;
+  border-bottom:1px solid var(--gray-20);
+  background:var(--gray-10);
+}
+.partners-section h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue-60);margin-bottom:14px;font-family:'IBM Plex Mono',monospace}
+.partners-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:800px){.partners-grid{grid-template-columns:1fr}}
+
+.partner-card{
+  padding:14px 16px;border-radius:2px;
+  background:var(--white);border:1px solid var(--gray-20);
+  border-top:3px solid var(--blue-60);
+  cursor:pointer;transition:all .2s;
+}
+.partner-card:hover{border-top-color:var(--green-50);background:var(--blue-10)}
+.partner-card.open{border-top-color:var(--green-50);background:var(--blue-10)}
+.partner-card .pt-name{font-size:14px;font-weight:700;color:var(--gray-100);margin-bottom:3px}
+.partner-card .pt-tag{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace}
+.partner-card .pt-body{display:none;margin-top:10px}
+.partner-card.open .pt-body{display:block}
+.partner-card .pt-body ul{padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.partner-card .pt-body ul li{font-size:12px;color:var(--gray-70);line-height:1.5}
+.partner-card .pt-body ul li strong{color:var(--gray-100)}
+.partner-card .pt-relevance{
+  margin-top:8px;padding:7px 10px;border-radius:2px;
+  background:var(--green-10);border:1px solid rgba(25,128,56,.25);
+  font-size:12px;color:var(--green-60);line-height:1.5;font-weight:600;
+}
+
+/* ONLY IBM */
+.only-ibm{padding:24px 48px;border-bottom:1px solid var(--gray-20);background:var(--white)}
+.only-ibm h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue-60);margin-bottom:14px;font-family:'IBM Plex Mono',monospace}
+.only-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+@media(max-width:800px){.only-list{grid-template-columns:1fr}}
+
+.only-item{
+  padding:14px 16px;border-radius:2px;
+  background:var(--gray-10);border:1px solid var(--gray-20);
+  border-top:3px solid var(--blue-60);transition:all .2s;
+}
+.only-item:hover{background:var(--blue-10)}
+.only-item .oi-title{font-size:13px;font-weight:700;color:var(--gray-100);margin-bottom:6px}
+.only-item ul{padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.only-item ul li{font-size:12px;color:var(--gray-70);line-height:1.45}
+.only-item ul li strong{color:var(--gray-100)}
+
+/* POWER BAR */
+.power-bar{padding:16px 48px;background:var(--blue-10);border-bottom:1px solid rgba(0,67,206,.2)}
+.power-bar .pb-label{font-size:10px;font-weight:700;color:var(--blue-60);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;font-family:'IBM Plex Mono',monospace}
+.power-chips{display:flex;flex-wrap:wrap;gap:8px}
+.power-chips span{
+  padding:4px 12px;border-radius:2px;font-size:12px;font-weight:600;
+  background:var(--white);border:1px solid var(--gray-20);color:var(--gray-70);
+}
+.power-chips span.hi{background:var(--blue-60);border-color:var(--blue-60);color:var(--white)}
+
+/* FINAL STRIP */
+.close-strip{padding:22px 48px;text-align:center;background:var(--blue-60)}
+.close-strip p{font-size:clamp(13px,1.8vw,17px);font-weight:600;color:var(--white);line-height:1.5}
+.close-strip p span{color:var(--yellow-10)}
+
+/* TOOLTIP */
+.tip{cursor:pointer;font-weight:700;color:var(--blue-50);border-bottom:1px dashed var(--blue-50);position:relative;white-space:nowrap}
+.tip-box{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%);width:260px;
+  background:var(--white);border:1px solid var(--blue-60);
+  border-radius:2px;padding:12px 14px;z-index:200;text-align:left;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.tip-box ul{margin:0;padding-left:16px;color:var(--gray-70);font-size:12px;line-height:1.7;font-weight:400}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue-60)}
+.tip:hover .tip-box,.tip:focus .tip-box{display:block}
+
+footer{padding:12px 28px;background:var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+footer span{font-size:11px;color:var(--gray-30)}
+footer .slide-id{font-size:11px;font-weight:700;color:var(--white);font-family:'IBM Plex Mono',monospace}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">IBM <span>Consulting</span> × Seattle SuperSonics</div>
+  <div class="slides">
+    <a href="slide1.html">1</a>
+    <a href="slide2.html">2</a>
+    <a href="slide3.html">3</a>
+    <a href="slide4.html">4</a>
+    <a href="slide5.html">5</a>
+    <a href="slide6.html" class="active">6</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="timer">7:00 – 8:00</div>
+    <div class="arrows">
+      <a href="slide5.html" class="prev">&#8592; Back</a>
+      <a href="index.html" class="next">Menu &#8594;</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <section class="hero-close">
+    <svg class="court-bg" viewBox="0 0 600 600" fill="none">
+      <circle cx="300" cy="300" r="280" stroke="#0043CE" stroke-width="4"/>
+      <line x1="20" y1="300" x2="580" y2="300" stroke="#0043CE" stroke-width="3"/>
+      <circle cx="300" cy="300" r="80" stroke="#0043CE" stroke-width="3"/>
+      <rect x="190" y="20" width="220" height="340" stroke="#0043CE" stroke-width="3"/>
+    </svg>
+
+    <div class="close-eyebrow">Part 6 — The Close</div>
+
+    <ul class="close-bullets">
+      <li>IBM has transformed <strong>global banks, healthcare networks,</strong> and <strong>Fortune 500 supply chains.</strong></li>
+      <li>And sports? Live arenas? Real-time AI that talks to fans <em>the second a game changes?</em></li>
+      <li><strong>This is IBM's new frontier — and we are winning it.</strong></li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <div class="final-quote">
+      <span class="w">Seattle waited</span>
+      <span class="g"> 17 years.</span><br>
+      <span class="b">IBM</span>
+      <span class="w"> makes sure the comeback</span><br>
+      <span class="g">is worth it.</span>
+    </div>
+  </section>
+
+  <div class="partners-section">
+    <h3>Why IBM — Proven in Sports. Ready for Seattle.</h3>
+    <div class="partners-grid">
+
+      <div class="partner-card" onclick="togglePartner(this)">
+        <div class="pt-name">Wimbledon</div>
+        <div class="pt-tag">Tennis · All England Club · Click to expand</div>
+        <div class="pt-body">
+          <ul>
+            <li><strong>+16%</strong> fan engagement uplift across digital platforms</li>
+            <li><strong>+39%</strong> growth in myWimbledon fan registrations</li>
+            <li>IBM built Key Moments AI &amp; Match Chat — now adapted for the Sonics</li>
+            <li>15,000 digital assets migrated in 47 minutes via IBM Bob</li>
+          </ul>
+          <div class="pt-relevance">→ Seattle gets these same tools on Day Zero</div>
+        </div>
+      </div>
+
+      <div class="partner-card" onclick="togglePartner(this)">
+        <div class="pt-name">Ferrari / Formula 1</div>
+        <div class="pt-tag">Motorsport · Real-Time AI · Click to expand</div>
+        <div class="pt-body">
+          <ul>
+            <li><span class="tip">Real-time race telemetry<div class="tip-box"><ul><li>IBM AI processes 1,500+ data points per second per car</li><li>Strategy recommendations delivered mid-race</li><li>Same low-latency AI pipeline applies to live game analytics</li></ul></div></span> processed by IBM AI in milliseconds</li>
+            <li>Predictive performance analytics under extreme concurrency</li>
+            <li>Proven that IBM's stack scales under the highest-stakes live conditions</li>
+          </ul>
+          <div class="pt-relevance">→ Same low-latency AI architecture powers Pivot Points</div>
+        </div>
+      </div>
+
+      <div class="partner-card" onclick="togglePartner(this)">
+        <div class="pt-name">US Open</div>
+        <div class="pt-tag">Tennis · USTA · Click to expand</div>
+        <div class="pt-body">
+          <ul>
+            <li>IBM AI powers live match commentary &amp; fan-facing digital experiences</li>
+            <li>Conversational AI companion for fans during matches</li>
+            <li><strong>Same architecture</strong> as Sideline Chat — deployed at global scale</li>
+            <li>Demonstrates IBM's pattern across multiple major sporting properties</li>
+          </ul>
+          <div class="pt-relevance">→ IBM has transformed 3 major sports — Seattle is next</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="only-ibm">
+    <h3>What Only IBM Can Deliver</h3>
+    <div class="only-list">
+      <div class="only-item">
+        <div class="oi-title">The Code Accelerator</div>
+        <ul>
+          <li>IBM Bob collapses a <strong>4-year engineering runway into 4 weeks</strong></li>
+          <li>Verified: 15,000 Wimbledon assets in 47 minutes</li>
+          <li>No other firm walks in with this</li>
+        </ul>
+      </div>
+      <div class="only-item">
+        <div class="oi-title">The Only True Hybrid Cloud Bridge</div>
+        <ul>
+          <li>AWS arena ops + IBM Cloud governance in <strong>one containerized OpenShift deploy</strong></li>
+          <li>Zero new hardware. Zero infrastructure overhaul.</li>
+          <li>No other partner does this</li>
+        </ul>
+      </div>
+      <div class="only-item">
+        <div class="oi-title">The Sports AI Already Proven</div>
+        <ul>
+          <li><strong>Key Moments + Match Chat</strong> debuted at Wimbledon</li>
+          <li>Now Pivot Points + Sideline Chat for an NBA franchise</li>
+          <li>Verified outcomes, not promises</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="power-bar">
+    <div class="pb-label">IBM Assets in This Proposal</div>
+    <div class="power-chips">
+      <span class="hi">IBM Consulting Advantage (ICA)</span>
+      <span class="hi">watsonx.data</span>
+      <span class="hi">watsonx Orchestrate</span>
+      <span class="hi">IBM Bob Code Accelerator</span>
+      <span class="hi">Red Hat OpenShift</span>
+      <span>Granite SLMs</span>
+      <span>Agentic AI Labs</span>
+      <span>Client Zero Framework</span>
+      <span>Wimbledon Key Moments</span>
+      <span>Wimbledon Match Chat</span>
+    </div>
+  </div>
+
+  <div class="close-strip">
+    <p>
+      IBM. Agentic AI Labs. IBM Consulting Advantage. The power of proximity.<br>
+      <span>Welcome back, Seattle. The Sonics are home — and IBM is with them.</span>
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <span>IBM Consulting × One Roof Sports &amp; Entertainment · 2025</span>
+  <span class="slide-id">06 / 06 — The Close</span>
+</footer>
+<div style="text-align:center;padding:8px;background:var(--gray-100);font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace">Made with IBM Bob</div>
+
+<script>
+function togglePartner(card){
+  const isOpen=card.classList.contains('open');
+  document.querySelectorAll('.partner-card').forEach(c=>c.classList.remove('open'));
+  if(!isOpen)card.classList.add('open');
+}
+</script>
+</body>
+</html>

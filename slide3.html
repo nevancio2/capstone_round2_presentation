@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Slide 3 — IBM Solution | SuperSonics × IBM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-60:#0043CE;--blue-50:#0f62fe;--blue-40:#4589ff;--blue-10:#edf5ff;
+  --green-60:#0e6027;--green-50:#198038;--green-10:#defbe6;
+  --yellow-40:#b28600;--yellow-10:#fef08a;
+  --gray-100:#161616;--gray-70:#525252;--gray-50:#8d8d8d;
+  --gray-30:#c6c6c6;--gray-20:#e0e0e0;--gray-10:#f4f4f4;
+  --white:#ffffff;
+}
+html,body{font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;background:var(--white);color:var(--gray-100)}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 28px;background:var(--white);
+  border-bottom:2px solid var(--blue-60);box-shadow:0 1px 4px rgba(0,0,0,.08);
+}
+nav .logo{font-size:13px;font-weight:700;color:var(--gray-100);font-family:'IBM Plex Mono',monospace}
+nav .logo span{color:var(--blue-60)}
+nav .timer{font-size:12px;color:var(--blue-60);font-weight:600;letter-spacing:1px;font-family:'IBM Plex Mono',monospace}
+nav .slides{display:flex;gap:6px}
+nav .slides a{
+  display:inline-block;width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:2px;font-size:11px;font-weight:700;
+  background:var(--gray-10);color:var(--gray-70);text-decoration:none;
+  transition:all .2s;border:1px solid var(--gray-20);
+}
+nav .slides a.active{background:var(--blue-60);color:var(--white);border-color:var(--blue-60)}
+nav .slides a:hover{background:var(--blue-50);color:var(--white);border-color:var(--blue-50)}
+nav .arrows a{
+  display:inline-block;padding:6px 14px;border-radius:2px;font-size:12px;
+  font-weight:700;text-decoration:none;transition:all .2s;
+}
+nav .arrows .prev{background:var(--gray-10);color:var(--gray-70);border:1px solid var(--gray-20)}
+nav .arrows .next{background:var(--blue-60);color:var(--white);margin-left:8px}
+nav .arrows a:hover{opacity:.85}
+
+main{padding-top:58px;min-height:100vh;display:flex;flex-direction:column}
+
+.sec-header{padding:24px 48px 18px;border-bottom:1px solid var(--gray-20);background:var(--white)}
+.sec-header .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue-60);margin-bottom:8px;font-family:'IBM Plex Mono',monospace}
+.sec-header h2{font-size:clamp(22px,3.2vw,40px);font-weight:300;line-height:1.15;color:var(--gray-100)}
+.sec-header h2 strong{font-weight:700;color:var(--green-50)}
+.sec-header .sub{font-size:13px;color:var(--gray-70);margin-top:8px;line-height:1.6;max-width:680px}
+.ica-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--blue-10);border:1px solid var(--blue-60);
+  border-radius:2px;padding:5px 14px 5px 10px;margin-top:12px;
+}
+.ica-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--blue-60)}
+.ica-badge span{font-size:12px;font-weight:600;color:var(--blue-60)}
+
+/* THREE PILLARS */
+.pillars{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;flex:1;
+  border-bottom:1px solid var(--gray-20);
+}
+@media(max-width:900px){.pillars{grid-template-columns:1fr}}
+
+.pillar{
+  padding:24px 26px 20px;border-right:1px solid var(--gray-20);
+  display:flex;flex-direction:column;gap:12px;cursor:pointer;
+  transition:background .2s;background:var(--white);
+}
+.pillar:last-child{border-right:none}
+.pillar:hover{background:var(--gray-10)}
+.pillar.active{background:var(--blue-10);border-bottom:2px solid var(--blue-60)}
+
+.pillar-num{
+  width:36px;height:36px;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;flex-shrink:0;
+  font-family:'IBM Plex Mono',monospace;
+}
+.p1 .pillar-num{background:var(--yellow-10);color:var(--yellow-40)}
+.p2 .pillar-num{background:var(--green-10);color:var(--green-50)}
+.p3 .pillar-num{background:var(--blue-10);color:var(--blue-60)}
+
+.pillar h3{font-size:15px;font-weight:600;color:var(--gray-100);line-height:1.3}
+.tool-tag{
+  display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;padding:2px 8px;border-radius:2px;
+  background:var(--gray-20);color:var(--gray-70);width:fit-content;
+  font-family:'IBM Plex Mono',monospace;
+}
+.pillar-bullets{list-style:none;display:flex;flex-direction:column;gap:6px}
+.pillar-bullets li{
+  display:flex;align-items:flex-start;gap:8px;
+  font-size:13px;color:var(--gray-70);line-height:1.45;
+}
+.pillar-bullets li::before{content:'·';color:var(--blue-60);font-weight:700;flex-shrink:0;font-size:16px;line-height:1.2}
+.pillar-bullets li strong{color:var(--gray-100)}
+
+.pillar .kpi{
+  margin-top:auto;padding:9px 12px;border-radius:2px;
+  background:var(--blue-10);border:1px solid rgba(0,67,206,.25);
+}
+.pillar .kpi span{font-size:13px;color:var(--blue-60);font-weight:600;font-family:'IBM Plex Mono',monospace}
+.pillar .kpi small{display:block;font-size:11px;color:var(--gray-70);margin-top:3px}
+
+/* ARCH DIAGRAM */
+.arch{padding:24px 48px;background:var(--gray-10);border-bottom:1px solid var(--gray-20)}
+.arch h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue-60);margin-bottom:16px;font-family:'IBM Plex Mono',monospace}
+
+.arch-diagram{display:flex;flex-direction:column;align-items:center;gap:0;max-width:860px;margin:0 auto}
+.arch-row{
+  width:100%;padding:11px 16px;text-align:center;border-radius:2px;
+  font-size:13px;font-weight:600;
+}
+.arch-row.top{background:var(--blue-10);border:1px solid var(--blue-60);color:var(--blue-60)}
+.arch-row.top .label{font-size:11px;color:var(--gray-70);font-weight:400;margin-top:2px}
+.arch-arrow{width:2px;height:18px;background:var(--gray-30);margin:0 auto}
+.arch-mid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.arch-mid .box{
+  padding:11px;border-radius:2px;text-align:center;
+  background:var(--green-10);border:1px solid rgba(25,128,56,.3);
+}
+.arch-mid .box .title{font-size:12px;font-weight:700;color:var(--green-50)}
+.arch-mid .box .desc{font-size:11px;color:var(--gray-70);margin-top:4px;line-height:1.4}
+.arch-bottom{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.arch-bottom .box{
+  padding:11px;border-radius:2px;text-align:center;
+  background:var(--white);border:1px solid var(--gray-20);
+}
+.arch-bottom .box .title{font-size:12px;font-weight:700;color:var(--gray-70)}
+.arch-bottom .box .desc{font-size:11px;color:var(--gray-50);margin-top:4px;line-height:1.4}
+.arch-bottom .box.aws .title{color:var(--yellow-40)}
+.arch-bottom .box.ibm-cloud .title{color:var(--blue-60)}
+
+/* ICA BAR */
+.ica-bar{padding:14px 48px;background:var(--blue-10);border-top:1px solid rgba(0,67,206,.2)}
+.ica-bar p{font-size:13px;color:var(--gray-70);line-height:1.6;max-width:900px}
+.ica-bar p strong{color:var(--blue-60)}
+
+/* TOOLTIP */
+.tip{cursor:pointer;font-weight:700;color:var(--blue-50);border-bottom:1px dashed var(--blue-50);position:relative;white-space:nowrap}
+.tip-box{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%);width:260px;
+  background:var(--white);border:1px solid var(--blue-60);
+  border-radius:2px;padding:12px 14px;z-index:200;text-align:left;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.tip-box ul{margin:0;padding-left:16px;color:var(--gray-70);font-size:12px;line-height:1.7;font-weight:400}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue-60)}
+.tip:hover .tip-box,.tip:focus .tip-box{display:block}
+
+footer{padding:12px 28px;background:var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+footer span{font-size:11px;color:var(--gray-30)}
+footer .slide-id{font-size:11px;font-weight:700;color:var(--white);font-family:'IBM Plex Mono',monospace}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">IBM <span>Consulting</span> × Seattle SuperSonics</div>
+  <div class="slides">
+    <a href="slide1.html">1</a>
+    <a href="slide2.html">2</a>
+    <a href="slide3.html" class="active">3</a>
+    <a href="slide4.html">4</a>
+    <a href="slide5.html">5</a>
+    <a href="slide6.html">6</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="timer">2:15 – 3:45</div>
+    <div class="arrows">
+      <a href="slide2.html" class="prev">&#8592; Back</a>
+      <a href="slide4.html" class="next">Next &#8594;</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <div class="sec-header">
+    <div class="eyebrow">Part 3 — The IBM Solution</div>
+    <h2>We don't replicate the Kraken's approach.<br><strong>We obsolete it.</strong></h2>
+    <p class="sub">Three IBM assets. One Agentic Control Plane. Live from Day Zero — no custom code, no multi-year runway, no technical debt.</p>
+    <div class="ica-badge">
+      <div class="dot"></div>
+      <span>Built using IBM Consulting Advantage (ICA)</span>
+    </div>
+  </div>
+
+  <div class="pillars">
+
+    <div class="pillar p1 active" onclick="setActive(this)">
+      <div class="pillar-num">1</div>
+      <div class="tool-tag">IBM Bob — Code Accelerator</div>
+      <h3>40-Year Archive in 4 Weeks</h3>
+      <ul class="pillar-bullets">
+        <li>Ingests every vendor schema &amp; 40 years of Seattle basketball archives</li>
+        <li>Collapses a <strong>multi-year engineering runway into 4 weeks</strong></li>
+        <li>Migrated <span class="tip">15,000 Wimbledon assets<div class="tip-box"><ul><li>Wimbledon 2026 deployment</li><li>Single engineer, 4-week project</li><li>15,000 digital assets migrated in 47 minutes</li><li>Replaced months of specialist work</li></ul></div></span> in 47 minutes</li>
+      </ul>
+      <div class="kpi">
+        <span>15,000 assets · 47 min</span>
+        <small>Verified Wimbledon 2026 benchmark</small>
+      </div>
+    </div>
+
+    <div class="pillar p2" onclick="setActive(this)">
+      <div class="pillar-num">2</div>
+      <div class="tool-tag">Red Hat OpenShift — Hybrid Cloud</div>
+      <h3>AWS Arena + IBM Cloud, Bridged</h3>
+      <ul class="pillar-bullets">
+        <li>Bridges Climate Pledge Arena's <strong>existing AWS</strong> to IBM Cloud backend</li>
+        <li><strong>Sensitive player data</strong> never lives in the public arena cloud</li>
+        <li>Concession, ticketing &amp; retail data flows <span class="tip">in real-time<div class="tip-box"><ul><li>Zero infrastructure overhaul needed</li><li>Single containerized deployment</li><li>Runs on existing AWS cluster — no new hardware</li><li>Compliance-ready data governance built in</li></ul></div></span></li>
+      </ul>
+      <div class="kpi">
+        <span>Single containerized deploy</span>
+        <small>No new hardware. Runs on existing AWS cluster.</small>
+      </div>
+    </div>
+
+    <div class="pillar p3" onclick="setActive(this)">
+      <div class="pillar-num">3</div>
+      <div class="tool-tag">watsonx Orchestrate — Digital Labor</div>
+      <h3>Front Office Freed from Data Work</h3>
+      <ul class="pillar-bullets">
+        <li>Autonomous AI agents handle <span class="tip">seasonal HR, procurement &amp; scouting<div class="tip-box"><ul><li>AskHR: onboarding, compliance, seasonal staff screening</li><li>Scouting Agent: global player metrics &amp; tracking telemetry</li><li>Procurement Agent: invoice cross-referencing &amp; anomaly flagging</li><li>94% autonomous resolution rate (verified)</li></ul></div></span></li>
+        <li>Front-office staff stop being data janitors — <strong>start being franchise builders</strong></li>
+        <li>Powered by <strong>Granite SLMs</strong> for low-cost, high-concurrency inference</li>
+      </ul>
+      <div class="kpi">
+        <span>94% autonomous resolution · 40% HR cost ↓</span>
+        <small>Verified global watsonx Orchestrate benchmarks</small>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="arch">
+    <h3>Agentic Control Plane — Architecture</h3>
+    <div class="arch-diagram">
+      <div class="arch-row top">
+        <strong>watsonx Orchestrate</strong>
+        <div class="label">Autonomous Digital Workers &amp; Generative AI Agent Layer</div>
+      </div>
+      <div class="arch-arrow"></div>
+      <div class="arch-mid">
+        <div class="box"><div class="title">AskHR Agent</div><div class="desc">Onboarding, compliance &amp; seasonal staff</div></div>
+        <div class="box"><div class="title">Scouting Agent</div><div class="desc">Global player metrics &amp; tracking telemetry</div></div>
+        <div class="box"><div class="title">Procurement Agent</div><div class="desc">Invoice cross-reference &amp; ledger anomalies</div></div>
+      </div>
+      <div class="arch-arrow"></div>
+      <div class="arch-row top">
+        <strong>watsonx.data</strong>
+        <div class="label">Unified Semantic Data Fabric · Apache Iceberg · Red Hat OpenShift</div>
+      </div>
+      <div class="arch-arrow"></div>
+      <div class="arch-bottom">
+        <div class="box aws">
+          <div class="title">Arena Cloud (AWS)</div>
+          <div class="desc">Just Walk Out · Clover POS · Ticketmaster · Fanatics retail</div>
+        </div>
+        <div class="box ibm-cloud">
+          <div class="title">Secure IBM Cloud</div>
+          <div class="desc">Player PII · Scouting DB · Payroll · Contract compliance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ica-bar">
+    <p>
+      <strong>ICA Usage:</strong> IBM Bob, watsonx Orchestrate agent templates, and Red Hat OpenShift hybrid cloud patterns are all <strong>pre-packaged ICA assets</strong> — not custom builds. Not a prototype. A hardened, repeatable playbook.
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <span>IBM Consulting × One Roof Sports &amp; Entertainment · 2025</span>
+  <span class="slide-id">03 / 06 — IBM Solution</span>
+</footer>
+<div style="text-align:center;padding:8px;background:var(--gray-100);font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace">Made with IBM Bob</div>
+
+<script>
+function setActive(el){
+  document.querySelectorAll('.pillar').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>

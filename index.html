@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SuperSonics × IBM Consulting — Presentation Menu</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-60:#0043CE;--blue-50:#0f62fe;--blue-40:#4589ff;--blue-10:#edf5ff;
+  --green-60:#0e6027;--green-50:#198038;--green-10:#defbe6;
+  --yellow-40:#b28600;--yellow-10:#fef08a;
+  --red-60:#a2191f;--red-40:#fa4d56;
+  --gray-100:#161616;--gray-70:#525252;--gray-50:#8d8d8d;
+  --gray-30:#c6c6c6;--gray-20:#e0e0e0;--gray-10:#f4f4f4;
+  --white:#ffffff;
+}
+html,body{
+  min-height:100vh;
+  font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  background:var(--white);color:var(--gray-100);
+}
+
+header{
+  padding:32px 48px 28px;
+  border-bottom:1px solid var(--gray-20);
+}
+.top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:24px;flex-wrap:wrap;gap:12px;
+}
+.top-bar .brand{font-size:13px;font-weight:700;color:var(--gray-70);font-family:'IBM Plex Mono',monospace}
+.top-bar .brand span{color:var(--blue-60)}
+.top-bar .duration{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:700;color:var(--blue-60);
+  background:var(--blue-10);border:1px solid rgba(0,67,206,.3);
+  border-radius:2px;padding:4px 12px;font-family:'IBM Plex Mono',monospace;
+}
+
+header h1{font-size:clamp(24px,4vw,48px);font-weight:300;line-height:1.15;color:var(--gray-100)}
+header h1 strong{font-weight:700;color:var(--blue-60)}
+header h1 .ibm{color:var(--blue-50);font-weight:600}
+header .sub{font-size:14px;color:var(--gray-70);margin-top:10px;max-width:560px;line-height:1.6}
+
+.slide-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:0;
+  border-left:1px solid var(--gray-20);
+  border-top:1px solid var(--gray-20);
+}
+@media(max-width:900px){.slide-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.slide-grid{grid-template-columns:1fr}}
+
+.slide-card{
+  border-right:1px solid var(--gray-20);
+  border-bottom:1px solid var(--gray-20);
+  padding:22px 22px 18px;
+  text-decoration:none;color:var(--gray-100);
+  display:flex;flex-direction:column;gap:9px;
+  transition:background .2s;position:relative;overflow:hidden;
+  background:var(--white);
+}
+.slide-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--accent,var(--blue-60));
+  transform:scaleX(0);transform-origin:left;transition:transform .25s;
+}
+.slide-card:hover::before{transform:scaleX(1)}
+.slide-card:hover{background:var(--gray-10)}
+
+.slide-num{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;
+  color:var(--gray-50);font-family:'IBM Plex Mono',monospace;
+}
+.slide-num span{
+  display:inline-block;width:20px;height:20px;line-height:20px;
+  text-align:center;border-radius:2px;font-size:11px;
+  background:var(--gray-20);color:var(--gray-70);
+  margin-right:7px;font-weight:700;
+}
+.slide-card h3{font-size:14px;font-weight:600;color:var(--gray-100);line-height:1.35}
+.slide-card p{font-size:12px;color:var(--gray-70);line-height:1.55;flex:1}
+.slide-meta{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.slide-time{
+  font-size:10px;font-weight:700;color:var(--blue-60);
+  background:var(--blue-10);border:1px solid rgba(0,67,206,.2);
+  border-radius:2px;padding:2px 7px;font-family:'IBM Plex Mono',monospace;
+}
+.slide-arrow{font-size:13px;color:var(--gray-30);transition:all .2s}
+.slide-card:hover .slide-arrow{color:var(--blue-60);transform:translateX(3px)}
+
+.quick-start{
+  padding:22px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+  border-bottom:1px solid var(--gray-20);flex-wrap:wrap;
+  background:var(--gray-10);
+}
+.quick-start p{font-size:13px;color:var(--gray-70);line-height:1.5;max-width:500px}
+.quick-start p strong{color:var(--gray-100)}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap}
+.start-btn{
+  display:inline-block;padding:10px 24px;background:var(--blue-60);
+  color:var(--white);font-size:13px;font-weight:700;text-decoration:none;
+  border-radius:2px;transition:all .2s;
+}
+.start-btn:hover{background:var(--blue-50)}
+.notes-btn{
+  display:inline-block;padding:10px 24px;background:var(--white);
+  color:var(--gray-70);font-size:13px;font-weight:700;text-decoration:none;
+  border-radius:2px;transition:all .2s;border:1px solid var(--gray-20);
+}
+.notes-btn:hover{background:var(--blue-10);color:var(--blue-60);border-color:var(--blue-60)}
+
+footer{
+  padding:12px 48px;background:var(--gray-100);
+  display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;
+}
+footer span{font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace}
+footer a{font-size:11px;color:var(--gray-30);text-decoration:none}
+footer a:hover{text-decoration:underline;color:var(--white)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="top-bar">
+    <div class="brand">IBM <span>Consulting</span> × One Roof Sports &amp; Entertainment</div>
+    <div class="duration">8-Minute Pitch Deck</div>
+  </div>
+  <h1>
+    <strong>Seattle SuperSonics</strong><br>
+    &times; <span class="ibm">IBM Consulting</span>
+  </h1>
+  <p class="sub">An interactive pitch — AI-driven fan intelligence, hybrid cloud architecture, and verified KPIs from Day Zero.</p>
+</header>
+
+<div class="slide-grid">
+
+  <a href="slide1.html" class="slide-card" style="--accent:var(--blue-60)">
+    <div class="slide-num"><span>1</span> Hook</div>
+    <h3>Seattle. 17 Years. IBM Brings Them Back.</h3>
+    <p>The moment, the market, and why IBM delivers from Day Zero.</p>
+    <div class="slide-meta">
+      <span class="slide-time">0:00 – 1:00</span>
+      <span class="slide-arrow">&#8594;</span>
+    </div>
+  </a>
+
+  <a href="slide2.html" class="slide-card" style="--accent:var(--red-40)">
+    <div class="slide-num"><span>2</span> Problem</div>
+    <h3>The Ownership Group Already Solved This. It Took Years.</h3>
+    <p>The Kraken playbook, three industry gaps, why the Sonics can't repeat it.</p>
+    <div class="slide-meta">
+      <span class="slide-time">1:00 – 2:15</span>
+      <span class="slide-arrow">&#8594;</span>
+    </div>
+  </a>
+
+  <a href="slide3.html" class="slide-card" style="--accent:var(--green-50)">
+    <div class="slide-num"><span>3</span> IBM Solution</div>
+    <h3>We Don't Replicate the Kraken's Approach. We Obsolete It.</h3>
+    <p>IBM Bob, Red Hat OpenShift, and watsonx Orchestrate — one Agentic Control Plane.</p>
+    <div class="slide-meta">
+      <span class="slide-time">2:15 – 3:45</span>
+      <span class="slide-arrow">&#8594;</span>
+    </div>
+  </a>
+
+  <a href="slide4.html" class="slide-card" style="--accent:var(--blue-50)">
+    <div class="slide-num"><span>4</span> App Demo</div>
+    <h3>The SuperSonics Mobile App — 4 Demo Beats.</h3>
+    <p>Ticketing, Pivot Points, Sideline Chat AI, and personalized merchandise.</p>
+    <div class="slide-meta">
+      <span class="slide-time">3:45 – 5:30</span>
+      <span class="slide-arrow">&#8594;</span>
+    </div>
+  </a>
+
+  <a href="slide5.html" class="slide-card" style="--accent:#6929c4">
+    <div class="slide-num"><span>5</span> Outcomes</div>
+    <h3>Don't Believe the Outcomes. Verify Them.</h3>
+    <p>+16% engagement, +39% registrations, 94% autonomous resolution, $4.5B Client Zero. Metrics → Revenue bridge.</p>
+    <div class="slide-meta">
+      <span class="slide-time">5:30 – 7:00</span>
+      <span class="slide-arrow">&#8594;</span>
+    </div>
+  </a>
+
+  <a href="slide6.html" class="slide-card" style="--accent:var(--green-50)">
+    <div class="slide-num"><span>6</span> Close</div>
+    <h3>Seattle Waited 17 Years. IBM Makes Sure It's Worth It.</h3>
+    <p>IBM sports partners (Wimbledon, Ferrari, US Open), what only IBM can deliver, and the final close.</p>
+    <div class="slide-meta">
+      <span class="slide-time">7:00 – 8:00</span>
+      <span class="slide-arrow">&#8594;</span>
+    </div>
+  </a>
+
+</div>
+
+<div class="quick-start">
+  <p>
+    <strong>Ready to present?</strong> Click through slides sequentially or jump to any section. Each slide is self-contained with interactive tooltips, expandable content, and timing cues.
+  </p>
+  <div class="btn-group">
+    <a href="slide1.html" class="start-btn">Start Presentation &#8594;</a>
+    <a href="notes.html" class="notes-btn">Presenter Notes</a>
+  </div>
+</div>
+
+<footer>
+  <span>IBM Consulting × One Roof Sports &amp; Entertainment · Challenge Submission · 2025</span>
+  <span>|</span>
+  <a href="slide1.html">S1</a>
+  <a href="slide2.html">S2</a>
+  <a href="slide3.html">S3</a>
+  <a href="slide4.html">S4</a>
+  <a href="slide5.html">S5</a>
+  <a href="slide6.html">S6</a>
+  <span>|</span>
+  <a href="notes.html">Notes</a>
+</footer>
+<div style="text-align:center;padding:8px;background:var(--gray-100);font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace">Made with IBM Bob</div>
+
+</body>
+</html>

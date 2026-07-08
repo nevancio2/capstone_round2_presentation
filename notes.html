@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Presenter Notes | SuperSonics × IBM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-60:#0043CE;--blue-50:#0f62fe;--blue-40:#4589ff;--blue-10:#edf5ff;
+  --green-60:#0e6027;--green-50:#198038;--green-10:#defbe6;
+  --yellow-40:#b28600;--yellow-10:#fef08a;
+  --red-60:#a2191f;--red-40:#fa4d56;--red-10:#fff1f1;
+  --gray-100:#161616;--gray-70:#525252;--gray-50:#8d8d8d;
+  --gray-30:#c6c6c6;--gray-20:#e0e0e0;--gray-10:#f4f4f4;
+  --white:#ffffff;
+}
+html,body{font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;background:var(--white);color:var(--gray-100);padding-bottom:40px}
+
+.topbar{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 32px;background:var(--white);
+  border-bottom:2px solid var(--blue-60);box-shadow:0 1px 4px rgba(0,0,0,.08);
+}
+.topbar .title{font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:700;color:var(--gray-100)}
+.topbar .title span{color:var(--blue-60)}
+.topbar .back{
+  font-size:12px;font-weight:700;text-decoration:none;color:var(--gray-70);
+  background:var(--gray-10);padding:5px 12px;border-radius:2px;
+  border:1px solid var(--gray-20);transition:all .2s;
+}
+.topbar .back:hover{color:var(--white);background:var(--blue-60);border-color:var(--blue-60)}
+.topbar .warning{
+  font-size:11px;color:var(--red-60);font-weight:600;font-family:'IBM Plex Mono',monospace;
+  background:var(--red-10);border:1px solid rgba(162,25,31,.3);
+  padding:4px 10px;border-radius:2px;
+}
+
+.intro{padding:24px 48px 18px;border-bottom:1px solid var(--gray-20);background:var(--gray-10)}
+.intro h1{font-size:22px;font-weight:300;color:var(--gray-100);margin-bottom:8px}
+.intro h1 strong{font-weight:700;color:var(--blue-60)}
+.intro p{font-size:14px;color:var(--gray-70);line-height:1.6;max-width:760px}
+.privacy-note{
+  margin-top:12px;padding:10px 14px;border-radius:2px;
+  background:var(--red-10);border:1px solid rgba(162,25,31,.25);
+  font-size:12px;color:var(--red-60);line-height:1.5;
+}
+
+.slide-note{margin:0;padding:24px 48px;border-bottom:1px solid var(--gray-20)}
+.slide-note:nth-child(odd){background:var(--white)}
+.slide-note:nth-child(even){background:var(--gray-10)}
+
+.note-header{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:20px;margin-bottom:14px;flex-wrap:wrap;
+}
+.note-num{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:2px;color:var(--blue-60);
+  background:var(--blue-10);border:1px solid rgba(0,67,206,.25);
+  padding:3px 10px;border-radius:2px;white-space:nowrap;
+}
+.note-time{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--green-50)}
+.note-header h2{font-size:17px;font-weight:600;color:var(--gray-100);line-height:1.3;flex:1}
+.note-link{
+  font-size:12px;font-weight:700;text-decoration:none;color:var(--blue-60);
+  background:var(--blue-10);border:1px solid rgba(0,67,206,.3);
+  padding:4px 12px;border-radius:2px;white-space:nowrap;transition:all .2s;
+}
+.note-link:hover{background:var(--blue-60);color:var(--white)}
+
+.notes-body{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.notes-body{grid-template-columns:1fr}}
+
+.notes-col h3{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;
+  color:var(--gray-50);margin-bottom:8px;font-family:'IBM Plex Mono',monospace;
+}
+.notes-col ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.notes-col ul li{
+  display:flex;align-items:flex-start;gap:9px;
+  font-size:13px;color:var(--gray-70);line-height:1.55;
+}
+.notes-col ul li::before{content:'•';color:var(--blue-60);font-weight:700;flex-shrink:0}
+.notes-col ul li strong{color:var(--gray-100)}
+.notes-col ul li em{font-style:italic;color:var(--gray-50)}
+
+.caution-box{
+  margin-top:12px;padding:10px 14px;border-radius:2px;
+  background:var(--red-10);border:1px solid rgba(162,25,31,.2);
+  font-size:12px;color:var(--red-60);line-height:1.55;
+}
+.caution-box ul{list-style:none;display:flex;flex-direction:column;gap:5px}
+.caution-box ul li::before{content:'⚠ ';font-weight:700}
+
+.tip-box-note{
+  margin-top:12px;padding:10px 14px;border-radius:2px;
+  background:var(--blue-10);border:1px solid rgba(0,67,206,.25);
+  font-size:12px;color:var(--blue-60);line-height:1.55;
+}
+
+footer{
+  padding:14px 48px;background:var(--gray-100);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+}
+footer span{font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace}
+footer a{font-size:11px;color:var(--gray-30);text-decoration:none}
+footer a:hover{text-decoration:underline;color:var(--white)}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="title">Presenter <span>Notes</span></div>
+  <div class="warning">Not for display — Speaker reference only</div>
+  <a href="index.html" class="back">&#8592; Back to Menu</a>
+</div>
+
+<div class="intro">
+  <h1>Presenter Notes — <strong>8-Minute Pitch</strong></h1>
+  <p>Internal reference only. Each section covers: what to say, key talking points, anticipated questions, and what to avoid.</p>
+  <div class="privacy-note">
+    <strong>Privacy Note (per Cindy Anderson):</strong> Do not share specific client revenue figures from IBM's sports partnerships. Use ballpark figures, IBM Client Zero stats, or publicly available IBM case study data only. If asked about confidential client data, redirect to Client Zero ($4.5B productivity gains).
+  </div>
+</div>
+
+<div class="slide-note">
+  <div class="note-header">
+    <div>
+      <div class="note-num">Slide 01 — Hook</div>
+      <div class="note-time">0:00 – 1:00 · 60 seconds</div>
+    </div>
+    <h2>Seattle. 17 Years. IBM Brings Them Back.</h2>
+    <a href="slide1.html" class="note-link">Open Slide &#8594;</a>
+  </div>
+  <div class="notes-body">
+    <div class="notes-col">
+      <h3>What to Say</h3>
+      <ul>
+        <li>Open with the <strong>emotional hook</strong> — Seattle lost the Sonics in 2008. 17 years of waiting. The team is finally coming back.</li>
+        <li>Pivot: the comeback isn't just about basketball. It's about <strong>whether the fan experience lives up to the wait.</strong></li>
+        <li>Frame the stakes: <strong>$2.3T global sports economy</strong> growing to $8.8T by 2050. Right team, right moment, right market.</li>
+        <li>Introduce IBM as the partner that makes the comeback count — <em>"IBM delivers value from Day Zero."</em></li>
+        <li>Reference Wimbledon and Ferrari briefly via the context strip tooltips.</li>
+      </ul>
+    </div>
+    <div class="notes-col">
+      <h3>Anticipate These Questions</h3>
+      <ul>
+        <li><em>"What does IBM mean by Day Zero?"</em> — Pre-built ICA assets, not custom code. No ramp-up time.</li>
+        <li><em>"Why is 17 years relevant?"</em> — Context for fan passion and pent-up demand. Longer wait = higher expectation.</li>
+        <li><em>"What is the NBA market size?"</em> — $10B+ league, 30 franchises averaging $4B+ in value, digital fan revenue growing 18% YoY.</li>
+      </ul>
+      <div class="tip-box-note">
+        <strong>Tone:</strong> Keep this section energetic but grounded. You are setting context, not selling yet.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-note">
+  <div class="note-header">
+    <div>
+      <div class="note-num">Slide 02 — The Problem</div>
+      <div class="note-time">1:00 – 2:15 · 75 seconds</div>
+    </div>
+    <h2>The Ownership Group Already Solved This. It Took Years.</h2>
+    <a href="slide2.html" class="note-link">Open Slide &#8594;</a>
+  </div>
+  <div class="notes-body">
+    <div class="notes-col">
+      <h3>What to Say</h3>
+      <ul>
+        <li>Acknowledge what ownership already accomplished with the <strong>Seattle Kraken</strong> — world-class data team, three vendor systems stitched together. It worked.</li>
+        <li>But it took <strong>years of custom ETL engineering</strong>. Engineers became human data bridges.</li>
+        <li>Walk through the <strong>Three Critical Industry Gaps</strong> — click each card to expand while talking.</li>
+        <li>Close with: <em>"The Sonics need the same outcome as the Kraken — in weeks, not years."</em></li>
+      </ul>
+    </div>
+    <div class="notes-col">
+      <h3>Anticipate These Questions</h3>
+      <ul>
+        <li><em>"Why can't they just copy the Kraken?"</em> — Compressed timeline, lean staff, no engineering runway for custom ETL builds.</li>
+        <li><em>"What is an ETL pipeline?"</em> — Code that manually moves data between incompatible systems. Kraken built hundreds by hand.</li>
+        <li><em>"What is the compressed launch window?"</em> — NBA approval → draft → first season in rapid succession.</li>
+      </ul>
+      <div class="caution-box">
+        <ul>
+          <li>Do not say the Kraken's approach "failed" — it succeeded brilliantly. The problem is it can't be replicated fast enough.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-note">
+  <div class="note-header">
+    <div>
+      <div class="note-num">Slide 03 — The IBM Solution</div>
+      <div class="note-time">2:15 – 3:45 · 90 seconds</div>
+    </div>
+    <h2>We Don't Replicate the Kraken's Approach. We Obsolete It.</h2>
+    <a href="slide3.html" class="note-link">Open Slide &#8594;</a>
+  </div>
+  <div class="notes-body">
+    <div class="notes-col">
+      <h3>What to Say</h3>
+      <ul>
+        <li>Three IBM assets as one <strong>Agentic Control Plane</strong>. Click each pillar to highlight it.</li>
+        <li><strong>Pillar 1 — IBM Bob:</strong> 40 years of archives in 4 weeks. "We know because IBM Bob migrated 15,000 assets for Wimbledon in 47 minutes."</li>
+        <li><strong>Pillar 2 — Red Hat OpenShift:</strong> Bridges Climate Pledge Arena's AWS to IBM's secure cloud. No new hardware.</li>
+        <li><strong>Pillar 3 — watsonx Orchestrate:</strong> AI agents handle HR, scouting, and procurement. Front office builds the franchise instead of managing data.</li>
+        <li>Point to architecture diagram. Close with: <em>"Everything here is pre-packaged ICA — not custom builds."</em></li>
+      </ul>
+    </div>
+    <div class="notes-col">
+      <h3>Anticipate These Questions</h3>
+      <ul>
+        <li><em>"What is ICA?"</em> — IBM Consulting Advantage. Pre-built reusable assets: agent templates, cloud patterns, code accelerators. Not prototypes.</li>
+        <li><em>"What is watsonx Orchestrate?"</em> — IBM's platform for deploying autonomous AI workers for HR, invoicing, and scouting data.</li>
+        <li><em>"How is player data protected?"</em> — Player PII stays in IBM Cloud. Only anonymized operational data runs through AWS arena layer.</li>
+      </ul>
+      <div class="tip-box-note">
+        <strong>Responsible AI:</strong> IBM separates player PII (IBM Cloud) from fan-facing data (AWS). IBM's AI governance framework applies throughout.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-note">
+  <div class="note-header">
+    <div>
+      <div class="note-num">Slide 04 — App Demo</div>
+      <div class="note-time">3:45 – 5:30 · 105 seconds</div>
+    </div>
+    <h2>The SuperSonics Mobile App — Live Demo, 4 Beats.</h2>
+    <a href="slide4.html" class="note-link">Open Slide &#8594;</a>
+  </div>
+  <div class="notes-body">
+    <div class="notes-col">
+      <h3>What to Say (Beat by Beat)</h3>
+      <ul>
+        <li><strong>Beat 1 (30s):</strong> "Fan opens the app. Ticket is already here — from Ticketmaster via watsonx.data. No separate login. Seat stored as geo-data."</li>
+        <li><strong>Beat 2 (40s):</strong> "Wimbledon's Key Moments AI, adapted for basketball. Turnover run → natural-language explanation to every fan → merchandise offer to nearest kiosk."</li>
+        <li><strong>Beat 3 (40s):</strong> "Fan types plain text. Gets game context, historical stat comparison, highlight clip. Only possible because IBM Bob indexed 40 years of archives."</li>
+        <li><strong>Beat 4 (20s):</strong> "Not a generic store. Cross-maps ticketing + Fanatics + POS. Exact item, kiosk 20 feet away. Buy in-app. No line."</li>
+      </ul>
+    </div>
+    <div class="notes-col">
+      <h3>Anticipate These Questions</h3>
+      <ul>
+        <li><em>"Is this a real app?"</em> — Working interactive mockup. The underlying IBM stack is production-ready.</li>
+        <li><em>"What about privacy — a lot of personal data is being accessed?"</em> — IBM separates PII from behavioral data. Fan identity is tokenized. IBM AI governance applies throughout.</li>
+        <li><em>"Why invest in this vs. a new player or stadium?"</em> — A new player helps one season. This platform compounds with every game.</li>
+      </ul>
+      <div class="caution-box">
+        <ul>
+          <li>Have a backup plan if tech glitches. Be prepared to narrate beats verbally if interactive elements don't load.</li>
+          <li>Do not claim the app is in production. It demonstrates the IBM stack's capabilities.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-note">
+  <div class="note-header">
+    <div>
+      <div class="note-num">Slide 05 — The Numbers</div>
+      <div class="note-time">5:30 – 7:00 · 90 seconds</div>
+    </div>
+    <h2>Don't Believe the Outcomes. Verify Them.</h2>
+    <a href="slide5.html" class="note-link">Open Slide &#8594;</a>
+  </div>
+  <div class="notes-body">
+    <div class="notes-col">
+      <h3>What to Say</h3>
+      <ul>
+        <li>Walk through 2–3 KPI cards by clicking. Recommended: +16%, +39%, $4.5B.</li>
+        <li>Move to <strong>From Metrics → To Revenue</strong> section. This directly addresses the financial question SMEs will ask.</li>
+        <li><em>"39% more fan registrations = more identified buyers = more attributable ticket and merchandise revenue."</em></li>
+        <li><em>"40% HR cost reduction drops to the bottom line. That capital gets reinvested into the fan experience."</em></li>
+        <li>Reference <strong>IBM Client Zero</strong>: <em>"$4.5B productivity gains, 3.9M employee hours reclaimed. IBM proved this blueprint on itself first."</em></li>
+      </ul>
+    </div>
+    <div class="notes-col">
+      <h3>Anticipate These Questions</h3>
+      <ul>
+        <li><em>"How does fan engagement translate to revenue?"</em> — +39% registrations × avg. ticket price × attendance multiplier = significant attributable revenue.</li>
+        <li><em>"How long to get ROI?"</em> — IBM's pre-built ICA assets mean Day Zero delivery. KPIs are from existing deployments, not projections.</li>
+        <li><em>"Can you prove these numbers?"</em> — Yes. Sourced from IBM-verified case studies: Wimbledon 2024/2026, watsonx Orchestrate global benchmarks, IBM Client Zero.</li>
+      </ul>
+      <div class="caution-box">
+        <ul>
+          <li>Do not extrapolate specific revenue projections for Seattle unless you can mathematically defend them.</li>
+          <li>Use IBM Client Zero ($4.5B) as primary financial proof — it is IBM's own transformation, not a client's confidential data.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-note">
+  <div class="note-header">
+    <div>
+      <div class="note-num">Slide 06 — The Close</div>
+      <div class="note-time">7:00 – 8:00 · 60 seconds</div>
+    </div>
+    <h2>Seattle Waited 17 Years. IBM Makes Sure the Comeback Is Worth It.</h2>
+    <a href="slide6.html" class="note-link">Open Slide &#8594;</a>
+  </div>
+  <div class="notes-body">
+    <div class="notes-col">
+      <h3>What to Say</h3>
+      <ul>
+        <li>Open with the IBM frontier statement: <em>"IBM has transformed banks, healthcare, Fortune 500 supply chains. Sports is our new frontier — and we are winning it."</em></li>
+        <li>Walk through the <strong>Sports Partners section</strong> (Wimbledon, Ferrari, US Open). Click each card to expand.</li>
+        <li><em>"What IBM learned from Wimbledon, Ferrari, and the US Open is exactly what Seattle gets — on Day Zero."</em></li>
+        <li>Land on the final quote. Pause. Let it land. Then close strip.</li>
+      </ul>
+    </div>
+    <div class="notes-col">
+      <h3>Anticipate These Questions</h3>
+      <ul>
+        <li><em>"Can you share revenue numbers from Wimbledon?"</em> — Confidential. Share +16% engagement, +39% registrations (public IBM case study data). Use Client Zero for revenue proxy.</li>
+        <li><em>"Why IBM over Deloitte or Accenture?"</em> — IBM Bob, Red Hat OpenShift hybrid bridge, and Wimbledon Key Moments AI are proprietary IBM assets no other consultancy has.</li>
+        <li><em>"What is the next step?"</em> — A scoping workshop. IBM can map the Climate Pledge Arena vendor ecosystem and deliver a Day Zero readiness assessment in 2 weeks.</li>
+      </ul>
+      <div class="tip-box-note">
+        <strong>Closing tone (per Cindy):</strong> Be bold about IBM's sports frontier. Don't sell IBM short — be as bold about sports benefits as we are with other industries.
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>Presenter Notes — IBM Consulting × Seattle SuperSonics · 2025</span>
+  <div style="display:flex;gap:16px;flex-wrap:wrap">
+    <a href="slide1.html">S1</a>
+    <a href="slide2.html">S2</a>
+    <a href="slide3.html">S3</a>
+    <a href="slide4.html">S4</a>
+    <a href="slide5.html">S5</a>
+    <a href="slide6.html">S6</a>
+    <a href="index.html">Menu</a>
+  </div>
+</footer>
+<div style="text-align:center;padding:8px;background:var(--gray-100);font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace">Made with IBM Bob</div>
+</body>
+</html>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Slide 2 — The Problem | SuperSonics × IBM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-60:#0043CE;--blue-50:#0f62fe;--blue-40:#4589ff;--blue-10:#edf5ff;
+  --green-60:#0e6027;--green-50:#198038;--green-10:#defbe6;
+  --yellow-40:#b28600;--yellow-10:#fef08a;
+  --red-60:#a2191f;--red-50:#da1e28;--red-10:#fff1f1;
+  --gray-100:#161616;--gray-70:#525252;--gray-50:#8d8d8d;
+  --gray-30:#c6c6c6;--gray-20:#e0e0e0;--gray-10:#f4f4f4;
+  --white:#ffffff;
+}
+html,body{font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;background:var(--white);color:var(--gray-100)}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 28px;background:var(--white);
+  border-bottom:2px solid var(--blue-60);box-shadow:0 1px 4px rgba(0,0,0,.08);
+}
+nav .logo{font-size:13px;font-weight:700;color:var(--gray-100);font-family:'IBM Plex Mono',monospace}
+nav .logo span{color:var(--blue-60)}
+nav .timer{font-size:12px;color:var(--blue-60);font-weight:600;letter-spacing:1px;font-family:'IBM Plex Mono',monospace}
+nav .slides{display:flex;gap:6px;align-items:center}
+nav .slides a{
+  display:inline-block;width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:2px;font-size:11px;font-weight:700;
+  background:var(--gray-10);color:var(--gray-70);text-decoration:none;
+  transition:all .2s;border:1px solid var(--gray-20);
+}
+nav .slides a.active{background:var(--blue-60);color:var(--white);border-color:var(--blue-60)}
+nav .slides a:hover{background:var(--blue-50);color:var(--white);border-color:var(--blue-50)}
+nav .arrows a{
+  display:inline-block;padding:6px 14px;border-radius:2px;font-size:12px;
+  font-weight:700;text-decoration:none;transition:all .2s;
+}
+nav .arrows .prev{background:var(--gray-10);color:var(--gray-70);border:1px solid var(--gray-20)}
+nav .arrows .next{background:var(--blue-60);color:var(--white);margin-left:8px}
+nav .arrows a:hover{opacity:.85}
+
+main{padding-top:58px;min-height:100vh;display:flex;flex-direction:column}
+
+.sec-header{padding:28px 48px 20px;border-bottom:1px solid var(--gray-20);background:var(--white)}
+.sec-header .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue-60);margin-bottom:8px;font-family:'IBM Plex Mono',monospace}
+.sec-header h2{font-size:clamp(24px,3.8vw,44px);font-weight:300;line-height:1.15;color:var(--gray-100)}
+.sec-header h2 strong{font-weight:700;color:var(--red-50)}
+.sec-header .sub{font-size:14px;color:var(--gray-70);margin-top:8px;max-width:640px;line-height:1.6}
+
+.problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;flex:1}
+@media(max-width:800px){.problem-grid{grid-template-columns:1fr}}
+
+.narrative{
+  padding:28px 36px;border-right:1px solid var(--gray-20);
+  display:flex;flex-direction:column;gap:20px;background:var(--white);
+}
+.narrative h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue-60);margin-bottom:4px;font-family:'IBM Plex Mono',monospace}
+.bullet-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.bullet-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;color:var(--gray-70);line-height:1.55;
+}
+.bullet-list li::before{content:'—';color:var(--red-50);font-weight:700;flex-shrink:0;margin-top:1px}
+.bullet-list li strong{color:var(--gray-100)}
+
+.pull-quote{
+  border-left:3px solid var(--red-50);padding:12px 16px;
+  background:var(--red-10);border-radius:0 2px 2px 0;
+}
+.pull-quote p{font-size:14px;font-style:italic;color:var(--gray-100);line-height:1.65}
+.pull-quote p strong{font-style:normal;color:var(--red-60)}
+
+.gaps{padding:28px 36px;display:flex;flex-direction:column;gap:14px;background:var(--gray-10)}
+.gaps-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue-60);margin-bottom:4px;font-family:'IBM Plex Mono',monospace}
+
+.gap-card{
+  padding:16px 18px;border:1px solid var(--gray-20);
+  border-radius:2px;background:var(--white);
+  cursor:pointer;transition:all .2s;
+}
+.gap-card:hover{border-color:var(--blue-60);background:var(--blue-10)}
+.gap-card.open{border-color:var(--red-50);background:var(--red-10)}
+
+.gap-card .gap-title{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gap-card .gap-title h4{font-size:14px;font-weight:600;color:var(--gray-100)}
+.gap-card .gap-title .tag{
+  font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;
+  padding:2px 7px;border-radius:2px;background:rgba(218,30,40,.12);color:var(--red-60);
+  white-space:nowrap;flex-shrink:0;
+}
+.gap-card .gap-body{margin-top:10px;display:none}
+.gap-card.open .gap-body{display:block}
+.gap-body ul{padding-left:16px;display:flex;flex-direction:column;gap:5px}
+.gap-body ul li{font-size:13px;color:var(--gray-70);line-height:1.5}
+.gap-body ul li strong{color:var(--gray-100)}
+.gap-impact{
+  margin-top:10px;padding:8px 12px;border-radius:2px;
+  background:var(--yellow-10);border:1px solid rgba(178,134,0,.3);
+  font-size:12px;color:var(--yellow-40);line-height:1.5;font-weight:600;
+}
+
+.kraken-bar{
+  padding:16px 48px;background:var(--green-10);
+  border-top:1px solid rgba(25,128,56,.25);
+}
+.kraken-bar p{font-size:13px;color:var(--gray-70);line-height:1.6;max-width:900px}
+.kraken-bar p strong{color:var(--green-60)}
+
+/* TOOLTIP */
+.tip{cursor:pointer;font-weight:700;color:var(--blue-50);border-bottom:1px dashed var(--blue-50);position:relative;white-space:nowrap}
+.tip-box{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%);width:260px;
+  background:var(--white);border:1px solid var(--blue-60);
+  border-radius:2px;padding:12px 14px;z-index:200;text-align:left;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.tip-box ul{margin:0;padding-left:16px;color:var(--gray-70);font-size:12px;line-height:1.7;font-weight:400}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue-60)}
+.tip:hover .tip-box,.tip:focus .tip-box{display:block}
+
+footer{
+  padding:12px 28px;background:var(--gray-100);
+  display:flex;align-items:center;justify-content:space-between;
+}
+footer span{font-size:11px;color:var(--gray-30)}
+footer .slide-id{font-size:11px;font-weight:700;color:var(--white);font-family:'IBM Plex Mono',monospace}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">IBM <span>Consulting</span> × Seattle SuperSonics</div>
+  <div class="slides">
+    <a href="slide1.html">1</a>
+    <a href="slide2.html" class="active">2</a>
+    <a href="slide3.html">3</a>
+    <a href="slide4.html">4</a>
+    <a href="slide5.html">5</a>
+    <a href="slide6.html">6</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="timer">1:00 – 2:15</div>
+    <div class="arrows">
+      <a href="slide1.html" class="prev">&#8592; Back</a>
+      <a href="slide3.html" class="next">Next &#8594;</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <div class="sec-header">
+    <div class="eyebrow">Part 2 — The Problem</div>
+    <h2>The ownership group <strong>already solved this.</strong><br>It took them <strong>years.</strong></h2>
+    <p class="sub">The Kraken's data playbook is brilliant — and the exact trap the SuperSonics cannot afford to repeat.</p>
+  </div>
+
+  <div class="problem-grid">
+
+    <div class="narrative">
+      <div>
+        <h3>The Complication</h3>
+        <ul class="bullet-list">
+          <li>Ownership already built a world-class data team for the <span class="tip">Seattle Kraken<div class="tip-box"><ul><li>First NHL franchise to build its mobile app entirely in-house</li><li>Stitched Ticketmaster, Clover POS &amp; Fanatics into one "Kraken ID"</li><li>Unlocked cross-event marketing &amp; demand-optimized concessions</li><li>Took years of custom ETL engineering to build</li></ul></div></span></li>
+          <li>They manually engineered <strong>custom ETL pipelines</strong> — thousands of lines of code</li>
+          <li>Engineers acted as <strong>human data bridges</strong> between incompatible vendor systems</li>
+          <li>The SuperSonics have a <strong>compressed launch window</strong> — not years</li>
+          <li>Climate Pledge Arena is already deeply wired into <span class="tip">Amazon Web Services<div class="tip-box"><ul><li>Just Walk Out cashierless technology</li><li>Clover POS terminals at every concession</li><li>Arena ops running on AWS cloud infrastructure</li><li>Not compatible with Ticketmaster or Fanatics out of the box</li></ul></div></span></li>
+        </ul>
+      </div>
+
+      <div class="pull-quote">
+        <p>"The problem isn't that the data doesn't exist.<br>It's that <strong>nobody has connected it fast enough, securely enough, and intelligently enough</strong> — until now."</p>
+      </div>
+
+      <div>
+        <h3>Why Rebuilding the Kraken Playbook Fails</h3>
+        <ul class="bullet-list">
+          <li>Front office <strong>drowns in technical debt</strong> before selling a single ticket</li>
+          <li>Lean startup staff has <strong>no runway</strong> for multi-year custom builds</li>
+          <li>The Sonics need the same outcome — in <strong>weeks, not years</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gaps">
+      <div class="gaps-label">Three Critical Industry Gaps — click to expand</div>
+
+      <div class="gap-card open" onclick="toggle(this)">
+        <div class="gap-title">
+          <h4>Gap 1 — Contextual Intelligence</h4>
+          <span class="tag">Data</span>
+        </div>
+        <div class="gap-body">
+          <ul>
+            <li>Siloed high-velocity data across AWS, Ticketmaster, Fanatics &amp; wearables</li>
+            <li><strong>No intelligence layer</strong> linking business units in real-time</li>
+            <li>A momentum shift on court can't trigger a fan offer or operations change</li>
+          </ul>
+          <div class="gap-impact">Impact: Data sits inert. No personalization, no real-time response.</div>
+        </div>
+      </div>
+
+      <div class="gap-card" onclick="toggle(this)">
+        <div class="gap-title">
+          <h4>Gap 2 — Scaling &amp; Operations</h4>
+          <span class="tag">Operations</span>
+        </div>
+        <div class="gap-body">
+          <ul>
+            <li>Legacy workflows where <strong>humans act as manual data bridges</strong></li>
+            <li>No AI agents to handle ticketing, invoicing, or seasonal HR screening</li>
+            <li>Skilled staff spend hours on <strong>custom technical debt</strong></li>
+          </ul>
+          <div class="gap-impact">Impact: Front office stuck on maintenance instead of revenue generation.</div>
+        </div>
+      </div>
+
+      <div class="gap-card" onclick="toggle(this)">
+        <div class="gap-title">
+          <h4>Gap 3 — Consumer-Grade AI</h4>
+          <span class="tag">Fan Experience</span>
+        </div>
+        <div class="gap-body">
+          <ul>
+            <li>Divide between <strong>enterprise IT capability</strong> and consumer-facing apps</li>
+            <li>No scalable, secure AI to surface data as a natural-language fan companion</li>
+            <li>Fan apps remain static — <strong>no real-time AI, no personalized commerce</strong></li>
+          </ul>
+          <div class="gap-impact">Impact: No conversational companion, no seat-aware in-arena commerce.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="kraken-bar">
+    <p>
+      <strong>The Kraken Proof:</strong> Stitched Ticketmaster, Clover POS &amp; Fanatics into a unified "Kraken ID" — unlocking micro-targeted retail &amp; demand-optimized concessions.
+      The SuperSonics need the same outcome — in <strong>weeks, not years.</strong>
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <span>IBM Consulting × One Roof Sports &amp; Entertainment · 2025</span>
+  <span class="slide-id">02 / 06 — The Problem</span>
+</footer>
+<div style="text-align:center;padding:8px;background:var(--gray-100);font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace">Made with IBM Bob</div>
+
+<script>
+function toggle(card){
+  const isOpen=card.classList.contains('open');
+  document.querySelectorAll('.gap-card').forEach(c=>c.classList.remove('open'));
+  if(!isOpen)card.classList.add('open');
+}
+</script>
+</body>
+</html>

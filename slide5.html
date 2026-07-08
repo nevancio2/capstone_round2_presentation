@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Slide 5 — The Numbers | SuperSonics × IBM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue-60:#0043CE;--blue-50:#0f62fe;--blue-40:#4589ff;--blue-10:#edf5ff;
+  --green-60:#0e6027;--green-50:#198038;--green-10:#defbe6;
+  --yellow-40:#b28600;--yellow-10:#fef08a;
+  --red-60:#a2191f;--red-50:#da1e28;--red-10:#fff1f1;
+  --purple-60:#6929c4;--purple-10:#f6f2ff;
+  --gray-100:#161616;--gray-70:#525252;--gray-50:#8d8d8d;
+  --gray-30:#c6c6c6;--gray-20:#e0e0e0;--gray-10:#f4f4f4;
+  --white:#ffffff;
+}
+html,body{font-family:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;background:var(--white);color:var(--gray-100)}
+
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 28px;background:var(--white);
+  border-bottom:2px solid var(--blue-60);box-shadow:0 1px 4px rgba(0,0,0,.08);
+}
+nav .logo{font-size:13px;font-weight:700;font-family:'IBM Plex Mono',monospace;color:var(--gray-100)}
+nav .logo span{color:var(--blue-60)}
+nav .timer{font-size:12px;color:var(--blue-60);font-weight:600;letter-spacing:1px;font-family:'IBM Plex Mono',monospace}
+nav .slides{display:flex;gap:6px}
+nav .slides a{
+  display:inline-block;width:24px;height:24px;line-height:24px;
+  text-align:center;border-radius:2px;font-size:11px;font-weight:700;
+  background:var(--gray-10);color:var(--gray-70);text-decoration:none;
+  transition:all .2s;border:1px solid var(--gray-20);
+}
+nav .slides a.active{background:var(--blue-60);color:var(--white);border-color:var(--blue-60)}
+nav .slides a:hover{background:var(--blue-50);color:var(--white);border-color:var(--blue-50)}
+nav .arrows a{
+  display:inline-block;padding:6px 14px;border-radius:2px;font-size:12px;
+  font-weight:700;text-decoration:none;transition:all .2s;
+}
+nav .arrows .prev{background:var(--gray-10);color:var(--gray-70);border:1px solid var(--gray-20)}
+nav .arrows .next{background:var(--blue-60);color:var(--white);margin-left:8px}
+nav .arrows a:hover{opacity:.85}
+
+main{padding-top:58px;min-height:100vh;display:flex;flex-direction:column}
+
+.sec-header{padding:24px 48px 18px;border-bottom:1px solid var(--gray-20);background:var(--white)}
+.sec-header .eyebrow{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--blue-60);margin-bottom:8px;font-family:'IBM Plex Mono',monospace}
+.sec-header h2{font-size:clamp(20px,3vw,38px);font-weight:300;line-height:1.2;color:var(--gray-100)}
+.sec-header h2 strong{font-weight:700;color:var(--blue-60)}
+.sec-header .sub{font-size:13px;color:var(--gray-70);margin-top:6px;line-height:1.6;max-width:680px}
+
+/* KPI GRID */
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  border-bottom:1px solid var(--gray-20);
+}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.kpi-grid{grid-template-columns:1fr}}
+
+.kpi-card{
+  padding:24px 24px 20px;
+  border-right:1px solid var(--gray-20);
+  border-bottom:1px solid var(--gray-20);
+  cursor:pointer;transition:all .2s;
+  position:relative;overflow:hidden;background:var(--white);
+}
+.kpi-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--bar-color,var(--blue-60));
+}
+.kpi-card:hover{background:var(--gray-10)}
+.kpi-card.expanded{background:var(--blue-10)}
+
+.kpi-card .kpi-num{
+  font-size:clamp(28px,4vw,46px);font-weight:700;line-height:1;
+  color:var(--num-color,var(--blue-60));
+  font-family:'IBM Plex Mono',monospace;
+}
+.kpi-card .kpi-label{font-size:13px;font-weight:600;color:var(--gray-100);margin-top:6px;line-height:1.3}
+.kpi-card .kpi-source{font-size:11px;color:var(--gray-50);margin-top:4px;font-style:italic}
+.kpi-card .kpi-expand{
+  display:none;margin-top:12px;padding-top:12px;
+  border-top:1px solid var(--gray-20);
+}
+.kpi-card.expanded .kpi-expand{display:block}
+.kpi-card .kpi-expand ul{padding-left:16px;display:flex;flex-direction:column;gap:5px}
+.kpi-card .kpi-expand ul li{font-size:12px;color:var(--gray-70);line-height:1.5}
+.kpi-card .kpi-expand ul li strong{color:var(--gray-100)}
+.kpi-card .tag{
+  display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;padding:2px 6px;border-radius:2px;margin-top:8px;
+  background:var(--gray-20);color:var(--gray-70);
+  font-family:'IBM Plex Mono',monospace;
+}
+
+/* FINANCIAL BRIDGE */
+.finance-section{padding:24px 48px;border-bottom:1px solid var(--gray-20);background:var(--gray-10)}
+.finance-section h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue-60);margin-bottom:14px;font-family:'IBM Plex Mono',monospace}
+.finance-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:800px){.finance-grid{grid-template-columns:1fr}}
+
+.finance-card{
+  padding:14px 16px;border-radius:2px;
+  background:var(--white);border:1px solid var(--gray-20);
+  border-top:3px solid var(--blue-60);
+}
+.finance-card .fc-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray-50);margin-bottom:6px;font-family:'IBM Plex Mono',monospace}
+.finance-card .fc-metric{font-size:20px;font-weight:700;color:var(--blue-60);font-family:'IBM Plex Mono',monospace;line-height:1}
+.finance-card .fc-effect{font-size:12px;color:var(--green-50);font-weight:600;margin-top:3px}
+.finance-card ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.finance-card ul li{font-size:12px;color:var(--gray-70);line-height:1.4;display:flex;align-items:flex-start;gap:6px}
+.finance-card ul li::before{content:'→';color:var(--blue-60);flex-shrink:0;font-size:11px}
+
+/* REQUIREMENT TRACKER */
+.req-section{padding:20px 48px;flex:1;background:var(--white)}
+.req-section h3{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--blue-60);margin-bottom:14px;font-family:'IBM Plex Mono',monospace}
+.req-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(max-width:700px){.req-grid{grid-template-columns:1fr}}
+
+.req-card{
+  padding:14px 16px;border-radius:2px;
+  border:1px solid var(--gray-20);background:var(--gray-10);
+}
+.req-card .req-tag{
+  display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:1px;padding:2px 7px;border-radius:2px;margin-bottom:8px;
+  font-family:'IBM Plex Mono',monospace;
+}
+.req-card .req-tag.ica{background:var(--blue-10);color:var(--blue-60)}
+.req-card .req-tag.outcome{background:var(--green-10);color:var(--green-60)}
+.req-card .req-tag.unique{background:var(--yellow-10);color:var(--yellow-40)}
+.req-card .req-tag.client0{background:var(--red-10);color:var(--red-60)}
+.req-card h4{font-size:13px;font-weight:700;color:var(--gray-100);margin-bottom:6px}
+.req-card ul{padding-left:16px;display:flex;flex-direction:column;gap:4px}
+.req-card ul li{font-size:12px;color:var(--gray-70);line-height:1.45}
+.req-card ul li strong{color:var(--gray-100)}
+
+/* TOOLTIP */
+.tip{cursor:pointer;font-weight:700;color:var(--blue-50);border-bottom:1px dashed var(--blue-50);position:relative;white-space:nowrap}
+.tip-box{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;
+  transform:translateX(-50%);width:250px;
+  background:var(--white);border:1px solid var(--blue-60);
+  border-radius:2px;padding:12px 14px;z-index:200;text-align:left;
+  box-shadow:0 4px 12px rgba(0,0,0,.12);
+}
+.tip-box ul{margin:0;padding-left:16px;color:var(--gray-70);font-size:12px;line-height:1.7;font-weight:400}
+.tip-box::after{content:'';position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:var(--blue-60)}
+.tip:hover .tip-box,.tip:focus .tip-box{display:block}
+
+.stress-bar{padding:14px 48px;background:var(--green-10);border-top:1px solid rgba(25,128,56,.25)}
+.stress-bar p{font-size:13px;color:var(--gray-70);line-height:1.6;max-width:900px}
+.stress-bar p strong{color:var(--green-60)}
+
+footer{padding:12px 28px;background:var(--gray-100);display:flex;align-items:center;justify-content:space-between}
+footer span{font-size:11px;color:var(--gray-30)}
+footer .slide-id{font-size:11px;font-weight:700;color:var(--white);font-family:'IBM Plex Mono',monospace}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">IBM <span>Consulting</span> × Seattle SuperSonics</div>
+  <div class="slides">
+    <a href="slide1.html">1</a>
+    <a href="slide2.html">2</a>
+    <a href="slide3.html">3</a>
+    <a href="slide4.html">4</a>
+    <a href="slide5.html" class="active">5</a>
+    <a href="slide6.html">6</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:16px">
+    <div class="timer">5:30 – 7:00</div>
+    <div class="arrows">
+      <a href="slide4.html" class="prev">&#8592; Back</a>
+      <a href="slide6.html" class="next">Next &#8594;</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <div class="sec-header">
+    <div class="eyebrow">Part 5 — The Numbers That Matter</div>
+    <h2>Don't <strong>believe</strong> the outcomes.<br><strong>Verify</strong> them.</h2>
+    <p class="sub">Every metric is sourced, applicable on Day Zero, and directly bridges to revenue. Click any card to expand.</p>
+  </div>
+
+  <div class="kpi-grid">
+
+    <div class="kpi-card" style="--bar-color:var(--green-50);--num-color:var(--green-50)" onclick="expand(this)">
+      <div class="kpi-num">+16%</div>
+      <div class="kpi-label">Fan Platform Engagement</div>
+      <div class="kpi-source">Wimbledon via watsonx · AELTC 2024</div>
+      <div class="kpi-expand">
+        <ul>
+          <li><strong>+16% YoY increase</strong> in total fan engagement across all digital platforms</li>
+          <li>Same watsonx infrastructure powers Sonics <span class="tip">Pivot Points &amp; Sideline Chat<div class="tip-box"><ul><li>Pivot Points = NBA adaptation of Wimbledon Key Moments</li><li>Sideline Chat = NBA adaptation of Wimbledon Match Chat</li><li>Both are live IBM-verified deployments</li></ul></div></span></li>
+          <li>More engaged fans → more in-app purchases, more game attendance</li>
+        </ul>
+        <span class="tag">Wimbledon 2024</span>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--bar-color:var(--blue-60);--num-color:var(--blue-60)" onclick="expand(this)">
+      <div class="kpi-num">+39%</div>
+      <div class="kpi-label">Authenticated Fan Registrations</div>
+      <div class="kpi-source">myWIMBLEDON Ecosystem · Personalized Identity</div>
+      <div class="kpi-expand">
+        <ul>
+          <li><strong>+39% fan registrations</strong> via personalized user journeys</li>
+          <li>More registered fans → more <span class="tip">direct revenue channels<div class="tip-box"><ul><li>More ticket sales directly attributable to identified fans</li><li>More jersey &amp; merchandise purchases tied to profile</li><li>Better demand forecasting for concessions &amp; inventory</li></ul></div></span></li>
+          <li>IBM's identity layer replaces the Kraken's static lookup tables</li>
+        </ul>
+        <span class="tag">Wimbledon Identity Layer</span>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--bar-color:var(--yellow-40);--num-color:var(--yellow-40)" onclick="expand(this)">
+      <div class="kpi-num">94%</div>
+      <div class="kpi-label">Autonomous HR &amp; Admin Resolution</div>
+      <div class="kpi-source">watsonx Orchestrate · Global Benchmarks</div>
+      <div class="kpi-expand">
+        <ul>
+          <li><strong>94% of transactional HR requests</strong> resolved without human intervention</li>
+          <li>AskHR agents handle all <strong>seasonal arena staff onboarding</strong> autonomously</li>
+          <li>Frees front-office staff to focus on revenue-driving partnerships</li>
+        </ul>
+        <span class="tag">watsonx Orchestrate</span>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--bar-color:var(--red-50);--num-color:var(--red-60)" onclick="expand(this)">
+      <div class="kpi-num">40%</div>
+      <div class="kpi-label">Reduction in HR Operating Costs</div>
+      <div class="kpi-source">watsonx Orchestrate · Global HR Automation</div>
+      <div class="kpi-expand">
+        <ul>
+          <li><strong>40% direct reduction</strong> in HR operating costs across IBM's global client base</li>
+          <li>Lean startup front office redirects budget toward <span class="tip">revenue-generating activities<div class="tip-box"><ul><li>Partnership development &amp; sponsorship acquisition</li><li>Season ticket sales operations</li><li>Community engagement &amp; fan development programs</li></ul></div></span></li>
+          <li>Cost savings drop directly to the bottom line</li>
+        </ul>
+        <span class="tag">Global IBM Benchmark</span>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--bar-color:var(--purple-60);--num-color:var(--purple-60)" onclick="expand(this)">
+      <div class="kpi-num">47 min</div>
+      <div class="kpi-label">15,000 Legacy Assets Migrated</div>
+      <div class="kpi-source">IBM Bob Code Accelerator · Wimbledon 2026</div>
+      <div class="kpi-expand">
+        <ul>
+          <li><strong>Single engineer, 4 weeks</strong> — replaced months of specialist work</li>
+          <li>15,000 digital assets migrated in 47 minutes by IBM Bob</li>
+          <li>Same engine reclaims <strong>40 years of Seattle basketball archives</strong></li>
+        </ul>
+        <span class="tag">IBM Bob · Wimbledon 2026</span>
+      </div>
+    </div>
+
+    <div class="kpi-card" style="--bar-color:var(--green-50);--num-color:var(--green-60)" onclick="expand(this)">
+      <div class="kpi-num">$4.5B</div>
+      <div class="kpi-label">Annual Productivity Gains</div>
+      <div class="kpi-source">IBM Client Zero Transformation Initiative</div>
+      <div class="kpi-expand">
+        <ul>
+          <li><strong>490 workflows optimized</strong>, 70 instrumented with digital workers</li>
+          <li><strong>3.9M employee hours</strong> reclaimed</li>
+          <li>Productivity gains <span class="tip">fund franchise growth<div class="tip-box"><ul><li>Drops to bottom line as profit</li><li>Funds innovation &amp; product development</li><li>Builds pipeline for acquisitions &amp; partnerships</li><li>Can't get this without the productivity gains IBM drives</li></ul></div></span></li>
+        </ul>
+        <span class="tag">IBM Client Zero</span>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="finance-section">
+    <h3>From Metrics → To Revenue</h3>
+    <div class="finance-grid">
+      <div class="finance-card">
+        <div class="fc-label">Engagement → Tickets</div>
+        <div class="fc-metric">+39%</div>
+        <div class="fc-effect">Fan Registrations</div>
+        <ul>
+          <li>More registered fans = more identified buyers</li>
+          <li>Each 1% registration gain ≈ thousands of new ticket purchasers at scale</li>
+          <li>Higher attendance → higher concession &amp; merchandise revenue</li>
+        </ul>
+      </div>
+      <div class="finance-card">
+        <div class="fc-label">HR Savings → Reinvestment</div>
+        <div class="fc-metric">40%</div>
+        <div class="fc-effect">HR Cost Reduction</div>
+        <ul>
+          <li>Direct bottom-line savings reinvested into fan experience</li>
+          <li>Staff time freed → focus on sponsorships &amp; season ticket sales</li>
+          <li>Lower operating costs = faster path to franchise profitability</li>
+        </ul>
+      </div>
+      <div class="finance-card">
+        <div class="fc-label">Client Zero ROI Model</div>
+        <div class="fc-metric">$4.5B</div>
+        <div class="fc-effect">Productivity Gains (IBM)</div>
+        <ul>
+          <li>IBM proved this blueprint internally first</li>
+          <li>Same framework applied to Seattle's fan engagement support</li>
+          <li>Productivity gains fund innovation, pipeline &amp; acquisitions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="req-section">
+    <h3>Challenge Requirements — All Met</h3>
+    <div class="req-grid">
+      <div class="req-card">
+        <div class="req-tag ica">ICA Usage</div>
+        <h4>IBM Consulting Advantage at Every Stage</h4>
+        <ul>
+          <li>IBM Bob, watsonx Orchestrate templates &amp; OpenShift patterns = <strong>pre-packaged ICA assets</strong></li>
+          <li>Applied at research, architecture, scoping &amp; app development</li>
+        </ul>
+      </div>
+      <div class="req-card">
+        <div class="req-tag outcome">Client Outcomes</div>
+        <h4>Concrete, Measurable, Cited</h4>
+        <ul>
+          <li>+16% engagement · +39% registrations · 94% autonomous resolution</li>
+          <li>40% HR cost reduction · 47-min migration · $4.5B productivity gains</li>
+          <li><strong>Every number sourced &amp; applicable on Day Zero</strong></li>
+        </ul>
+      </div>
+      <div class="req-card">
+        <div class="req-tag unique">Unique Proposal</div>
+        <h4>What Only IBM Can Deliver</h4>
+        <ul>
+          <li>Code accelerator collapsing a 4-year runway into 4 weeks</li>
+          <li>AWS + IBM Cloud bridge in one containerized OpenShift deploy</li>
+          <li><strong>Key Moments AI from Wimbledon → NBA fan experience</strong></li>
+        </ul>
+      </div>
+      <div class="req-card">
+        <div class="req-tag client0">Client Zero + Gen AI</div>
+        <h4>Full-Stack Gen AI Asset Penetration</h4>
+        <ul>
+          <li>IBM Bob · watsonx Orchestrate · Granite SLMs · watsonx.data</li>
+          <li><strong>All four deployed simultaneously from Day One</strong></li>
+          <li>Not a PoC — a hardened, battle-tested playbook</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="stress-bar">
+    <p>
+      <strong>Validated under real conditions:</strong> Formula 1 telemetry, Wimbledon global concurrency, Masters broadcast infrastructure.
+      Seattle doesn't get a prototype — they get a <strong>battle-hardened platform with verified KPIs from Day One.</strong>
+    </p>
+  </div>
+
+</main>
+
+<footer>
+  <span>IBM Consulting × One Roof Sports &amp; Entertainment · 2025</span>
+  <span class="slide-id">05 / 06 — The Numbers</span>
+</footer>
+<div style="text-align:center;padding:8px;background:var(--gray-100);font-size:11px;color:var(--gray-50);font-family:'IBM Plex Mono',monospace">Made with IBM Bob</div>
+
+<script>
+function expand(card){
+  const was=card.classList.contains('expanded');
+  document.querySelectorAll('.kpi-card').forEach(c=>c.classList.remove('expanded'));
+  if(!was)card.classList.add('expanded');
+}
+</script>
+</body>
+</html>
